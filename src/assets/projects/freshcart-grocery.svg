@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <defs>
+    <linearGradient id="bgG" x1="0" y1="0" x2="800" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06162E"/>
+      <stop offset="55%" stop-color="#0A274D"/>
+      <stop offset="100%" stop-color="#082C38"/>
+    </linearGradient>
+    <linearGradient id="accG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#bgG)"/>
+  <circle cx="150" cy="95" r="160" fill="#0EA5E9" fill-opacity="0.16"/>
+  <circle cx="675" cy="390" r="150" fill="#10B981" fill-opacity="0.14"/>
+  <rect x="64" y="48" width="672" height="384" rx="18" fill="#0A1930" stroke="#0284C7" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="64" y="48" width="672" height="44" rx="18" fill="#0E2647"/>
+  <rect x="64" y="76" width="672" height="16" fill="#0E2647"/>
+  <circle cx="94" cy="70" r="6" fill="#EF4444"/>
+  <circle cx="114" cy="70" r="6" fill="#F59E0B"/>
+  <circle cx="134" cy="70" r="6" fill="#10B981"/>
+  <rect x="240" y="60" width="320" height="20" rx="10" fill="#061428"/>
+  <text x="400" y="74" text-anchor="middle" fill="#BAE6FD" font-family="Inter, sans-serif" font-size="11">freshcart.local / daily-groceries</text>
+
+  <!-- Storefront Top -->
+  <rect x="88" y="112" width="404" height="156" rx="14" fill="#0E2544" stroke="#0EA5E9" stroke-opacity="0.4"/>
+  <rect x="110" y="132" width="118" height="24" rx="12" fill="url(#accG)"/>
+  <text x="169" y="148" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11">FRESHCART</text>
+  <text x="110" y="186" fill="#F0F9FF" font-family="Poppins, sans-serif" font-weight="700" font-size="22">Online Grocery Store</text>
+  <text x="110" y="212" fill="#93C5FD" font-family="Inter, sans-serif" font-size="12">Fruits • Vegetables • Dairy • Snacks • Bakery</text>
+  <rect x="110" y="228" width="160" height="22" rx="11" fill="#10B981" fill-opacity="0.22" stroke="#34D399"/>
+  <text x="190" y="243" text-anchor="middle" fill="#A7F3D0" font-family="Inter, sans-serif" font-size="11">Live Cart &amp; Checkout</text>
+
+  <!-- Right Panel: Order Summary -->
+  <rect x="510" y="112" width="202" height="156" rx="14" fill="#0E2544" stroke="#10B981" stroke-opacity="0.4"/>
+  <text x="530" y="142" fill="#34D399" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14">Admin Console</text>
+  <rect x="530" y="158" width="162" height="10" rx="5" fill="#1E3A5F"/>
+  <rect x="530" y="178" width="136" height="10" rx="5" fill="#1E3A5F"/>
+  <rect x="530" y="198" width="148" height="10" rx="5" fill="#1E3A5F"/>
+  <rect x="530" y="222" width="120" height="26" rx="13" fill="#0EA5E9" fill-opacity="0.28"/>
+  <text x="590" y="239" text-anchor="middle" fill="#E0F2FE" font-family="Inter, sans-serif" font-size="11">Order Invoices</text>
+
+  <!-- Bottom Row -->
+  <rect x="88" y="286" width="624" height="122" rx="14" fill="#0C203B" stroke="#1E3A5F"/>
+  <text x="112" y="324" fill="#FFFFFF" font-family="Poppins, sans-serif" font-weight="600" font-size="18">End-to-End Customer &amp; Admin Grocery Workflow</text>
+  <text x="112" y="350" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13">User Auth • Dynamic Catalog • Address &amp; Payment • Order Tracking</text>
+  <rect x="112" y="368" width="70" height="24" rx="12" fill="#0EA5E9" fill-opacity="0.22" stroke="#38BDF8"/>
+  <text x="147" y="384" text-anchor="middle" fill="#BAE6FD" font-family="Inter, sans-serif" font-size="11">PHP</text>
+  <rect x="192" y="368" width="84" height="24" rx="12" fill="#10B981" fill-opacity="0.22" stroke="#34D399"/>
+  <text x="234" y="384" text-anchor="middle" fill="#A7F3D0" font-family="Inter, sans-serif" font-size="11">MySQL</text>
+  <rect x="286" y="368" width="110" height="24" rx="12" fill="#6366F1" fill-opacity="0.22" stroke="#818CF8"/>
+  <text x="341" y="384" text-anchor="middle" fill="#C7D2FE" font-family="Inter, sans-serif" font-size="11">HTML / CSS</text>
+</svg>

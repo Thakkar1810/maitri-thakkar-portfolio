@@ -1,0 +1,180 @@
+.about__layout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.about__story {
+  padding: 32px;
+}
+
+.about__story-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.about__view-switch {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: var(--radius-full);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.about__view-btn {
+  padding: 6px 13px;
+  border-radius: var(--radius-full);
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.about__view-btn.is-active {
+  background: var(--gradient-primary);
+  color: #ffffff;
+}
+
+.about__brief-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.about__brief-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.about__paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  color: var(--text-secondary);
+  font-size: 0.99rem;
+  line-height: 1.75;
+  margin-bottom: 28px;
+}
+
+.about__learning-box {
+  padding-top: 22px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.about__learning-title {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-cyan-bright);
+  margin-bottom: 14px;
+}
+
+[data-theme='light'] .about__learning-title {
+  color: var(--accent-royal);
+}
+
+.about__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.about__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.about__pill:hover {
+  border-color: var(--accent-blue);
+  transform: translateY(-2px);
+}
+
+.about__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.about-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.about-card:hover {
+  transform: translateY(-4px);
+}
+
+.about-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--gradient-soft);
+  border: 1px solid var(--border-accent);
+  color: var(--accent-cyan-bright);
+}
+
+[data-theme='light'] .about-card__icon {
+  color: var(--accent-royal);
+}
+
+.about-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.about-card__desc {
+  font-size: 0.91rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+@media (max-width: 960px) {
+  .about__layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 580px) {
+  .about__cards {
+    grid-template-columns: 1fr;
+  }
+
+  .about__story {
+    padding: 24px;
+  }
+}

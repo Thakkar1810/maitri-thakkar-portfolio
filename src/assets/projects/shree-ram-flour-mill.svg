@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none">
+  <defs>
+    <linearGradient id="bgS" x1="0" y1="0" x2="800" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#091326"/>
+      <stop offset="50%" stop-color="#172447"/>
+      <stop offset="100%" stop-color="#1B193D"/>
+    </linearGradient>
+    <linearGradient id="goldS" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="480" fill="url(#bgS)"/>
+  <circle cx="160" cy="110" r="170" fill="#8B5CF6" fill-opacity="0.14"/>
+  <circle cx="670" cy="390" r="160" fill="#06B6D4" fill-opacity="0.14"/>
+  <rect x="72" y="54" width="656" height="372" rx="18" fill="#0E172E" stroke="#334155" stroke-width="2"/>
+  <!-- Top Header -->
+  <rect x="96" y="80" width="608" height="68" rx="12" fill="#16223F" stroke="#3B82F6" stroke-opacity="0.35"/>
+  <rect x="116" y="98" width="96" height="28" rx="14" fill="url(#goldS)"/>
+  <text x="164" y="116" text-anchor="middle" fill="#FFFFFF" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="12">EST. 1991</text>
+  <text x="232" y="114" fill="#FFFFFF" font-family="Poppins, sans-serif" font-weight="700" font-size="18">Shree Ram Flour Mill</text>
+  <text x="232" y="133" fill="#94A3B8" font-family="Inter, sans-serif" font-size="12">Traditional Quality • Digital Order &amp; Invoice Portal</text>
+  <!-- Cards Row -->
+  <rect x="96" y="168" width="190" height="128" rx="12" fill="#131E3A" stroke="#2563EB" stroke-opacity="0.3"/>
+  <text x="116" y="200" fill="#60A5FA" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="15">Product Catalog</text>
+  <rect x="116" y="218" width="146" height="10" rx="5" fill="#334155"/>
+  <rect x="116" y="238" width="120" height="10" rx="5" fill="#334155"/>
+  <rect x="116" y="260" width="92" height="18" rx="9" fill="#2563EB" fill-opacity="0.35"/>
+
+  <rect x="305" y="168" width="190" height="128" rx="12" fill="#131E3A" stroke="#8B5CF6" stroke-opacity="0.3"/>
+  <text x="325" y="200" fill="#C4B5FD" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="15">Pure PHP Invoice</text>
+  <rect x="325" y="218" width="146" height="10" rx="5" fill="#334155"/>
+  <rect x="325" y="238" width="132" height="10" rx="5" fill="#334155"/>
+  <rect x="325" y="260" width="106" height="18" rx="9" fill="#8B5CF6" fill-opacity="0.35"/>
+
+  <rect x="514" y="168" width="190" height="128" rx="12" fill="#131E3A" stroke="#06B6D4" stroke-opacity="0.3"/>
+  <text x="534" y="200" fill="#67E8F9" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="15">Admin Workflow</text>
+  <rect x="534" y="218" width="146" height="10" rx="5" fill="#334155"/>
+  <rect x="534" y="238" width="118" height="10" rx="5" fill="#334155"/>
+  <rect x="534" y="260" width="98" height="18" rx="9" fill="#06B6D4" fill-opacity="0.3"/>
+
+  <!-- Footer Summary -->
+  <rect x="96" y="314" width="608" height="88" rx="12" fill="#101A33" stroke="#334155"/>
+  <text x="120" y="348" fill="#F8FAFC" font-family="Poppins, sans-serif" font-weight="600" font-size="16">Business Showcase &amp; E-Commerce Architecture</text>
+  <text x="120" y="374" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13">HTML5 • CSS3 • JavaScript • PHP • MySQL • Role-Based Access</text>
+</svg>

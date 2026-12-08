@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="mtGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="50%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#060B19" />
+  <rect x="2.5" y="2.5" width="59" height="59" rx="14" stroke="url(#mtGrad)" stroke-width="3" />
+  <path
+    d="M15 44V20H20.4L27.2 33.8L34 20H39.4V44H34.6V28.6L28.8 40.4H25.6L19.8 28.6V44H15Z"
+    fill="#FFFFFF"
+  />
+  <path
+    d="M42.5 24.4V20H54V24.4H50.7V44H45.8V24.4H42.5Z"
+    fill="url(#mtGrad)"
+  />
+</svg>

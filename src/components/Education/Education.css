@@ -1,0 +1,164 @@
+.education-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.education-card {
+  position: relative;
+  padding: 36px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 28px;
+  align-items: start;
+  overflow: hidden;
+}
+
+.education-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: var(--gradient-primary);
+}
+
+.education-card__icon-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.education-card__icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: var(--gradient-primary);
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, 0.35);
+}
+
+.education-card__line {
+  width: 2px;
+  height: 76px;
+  background: linear-gradient(180deg, var(--accent-cyan) 0%, transparent 100%);
+}
+
+.education-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.education-card__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.32);
+  color: #34d399;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+[data-theme='light'] .education-card__status {
+  color: #047857;
+}
+
+.education-card__period {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--accent-cyan-bright);
+}
+
+[data-theme='light'] .education-card__period {
+  color: var(--accent-royal);
+}
+
+.education-card__degree {
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.education-card__college {
+  font-size: 1.03rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.education-card__university {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.education-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 18px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.education-card__meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.education-card__coursework {
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.education-card__course-label {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.education-card__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.education-card__pill {
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+  .education-card {
+    grid-template-columns: 1fr;
+    padding: 26px 22px;
+  }
+
+  .education-card__icon-col {
+    flex-direction: row;
+  }
+
+  .education-card__line {
+    display: none;
+  }
+}

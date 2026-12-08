@@ -1,0 +1,203 @@
+import qwiksyImg from '../assets/projects/qwiksy.svg';
+import shreeRamImg from '../assets/projects/shree-ram-flour-mill.svg';
+import baklendImg from '../assets/projects/baklend-bakery.svg';
+import freshcartImg from '../assets/projects/freshcart-grocery.svg';
+import careersyncImg from '../assets/projects/careersync.svg';
+import smartAttendanceImg from '../assets/projects/smart-attendance.svg';
+
+export const featuredProjects = [
+  {
+    id: 'qwiksy',
+    title: 'QWIKSY – Premix Flour Management',
+    category: 'Full Stack',
+    status: 'Completed',
+    image: qwiksyImg,
+    imageAlt: 'Qwiksy Premix Flour Management web application preview',
+    shortDescription:
+      'A web-based premix flour management and product showcase project developed for Shree Ram Flour Mill’s Qwiksy brand.',
+    fullDescription:
+      'A full-stack e-commerce and premix catalog platform built for Shree Ram Flour Mill’s Qwiksy brand. Features a responsive customer storefront with product discovery, cart and wishlist management, user authentication, invoice generation, and an administrative operations dashboard.',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'],
+    architecture: 'Session-based PHP authentication, normalized MySQL tables (`qwiksy_db`), and modular storefront + admin views.',
+    features: [
+      'Product management',
+      'Product categories',
+      'Admin dashboard',
+      'Product descriptions and pricing',
+      'User authentication',
+      'Shopping cart',
+      'Wishlist functionality',
+      'Responsive interface'
+    ],
+    githubUrl: null,
+    githubLabel: 'Private / Local Academic Build',
+    liveUrl: null,
+    liveLabel: 'Local WAMP Deployment',
+    highlight: 'E-Commerce & Admin Platform'
+  },
+  {
+    id: 'shree-ram-flour-mill',
+    title: 'Shree Ram Flour Mill Website',
+    category: 'Full Stack',
+    status: 'Completed',
+    image: shreeRamImg,
+    imageAlt: 'Shree Ram Flour Mill full-stack website preview',
+    shortDescription:
+      'A website developed for a family flour mill business established in 1991, showcasing products, services, and business information.',
+    fullDescription:
+      'An end-to-end business showcase and order management portal crafted for Shree Ram Flour Mill (Est. 1991). Combines product catalog browsing, customer address & order tracking, role-based authentication, an admin pending-order workflow, and a custom pure-PHP PDF invoice generator.',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'],
+    architecture: 'Multi-role PHP backend (`flour_mill.sql`), pending-order processing, and pure PHP PDF invoice generation without external libraries.',
+    features: [
+      'Product & service showcase (Est. 1991 heritage)',
+      'Customer signup, login & password recovery',
+      'Address management & order tracking',
+      'Pure PHP PDF invoice generation',
+      'Admin dashboard for orders, products & users',
+      'Normalized MySQL database schema'
+    ],
+    githubUrl: null,
+    githubLabel: 'Private / Local Business Build',
+    liveUrl: null,
+    liveLabel: 'Local Server Project',
+    highlight: 'Business & Order Portal'
+  },
+  {
+    id: 'baklend-bakery',
+    title: 'Baklend Bakery – Online Bakery Store',
+    category: 'Full Stack',
+    status: 'Completed',
+    image: baklendImg,
+    imageAlt: 'Baklend Bakery full-stack storefront preview',
+    shortDescription:
+      'A warm, full-stack PHP & MySQL bakery storefront featuring Breads, Cakes, Cookies, and Pastries with customer checkout and an admin management suite.',
+    fullDescription:
+      'Designed and built an online bakery store on a custom relational database (`baklend_db`). Customers can sign up, browse curated bakery categories, manage shopping carts, save delivery addresses, complete checkout, and view invoices, while admins manage products, orders, and registered users.',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'],
+    architecture: 'Relational schema (`baklend_db.sql`) with separate customer storefront and authenticated admin CRUD panels.',
+    features: [
+      'Category catalog (Breads, Cakes, Cookies, Pastries)',
+      'Customer signup, login & session cart',
+      'Delivery address & checkout payment flow',
+      'Order invoice generation (`invoice.php`)',
+      'Admin add, edit & delete product controls',
+      'Admin order tracking & user directory'
+    ],
+    githubUrl: null,
+    githubLabel: 'Local WAMP Project',
+    liveUrl: null,
+    liveLabel: 'WAMP Server Ready',
+    highlight: 'Bakery E-Commerce Suite'
+  },
+  {
+    id: 'freshcart-grocery',
+    title: 'FreshCart – Online Grocery Store',
+    category: 'Full Stack',
+    status: 'Completed',
+    image: freshcartImg,
+    imageAlt: 'FreshCart Online Grocery Store web application preview',
+    shortDescription:
+      'An end-to-end online grocery shopping web application supporting Fruits, Vegetables, Dairy, Snacks, and Bakery categories with real-time cart tracking.',
+    fullDescription:
+      'A full-stack grocery e-commerce platform built with PHP and MySQL. Provides authenticated customer shopping across multiple daily-essentials categories, dynamic cart item counters, address and payment workflows, printable order invoices, and an admin control panel for inventory and order fulfillment.',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'PHP', 'MySQL'],
+    architecture: 'Session-driven cart & checkout pipeline backed by MySQL CRUD operations and an isolated admin dashboard.',
+    features: [
+      'Multi-category catalog (Fruits, Vegetables, Dairy, Snacks, Bakery)',
+      'Live shopping cart badge & quantity updates',
+      'Address book & checkout payment pages',
+      'Automated order invoice view',
+      'Admin product & inventory management',
+      'Customer & order administration panel'
+    ],
+    githubUrl: null,
+    githubLabel: 'Local WAMP Project',
+    liveUrl: null,
+    liveLabel: 'WAMP Server Ready',
+    highlight: 'Grocery E-Commerce Platform'
+  },
+  {
+    id: 'careersync',
+    title: 'CareerSync – Career Development Platform',
+    category: 'Hackathon',
+    status: 'Completed',
+    image: careersyncImg,
+    imageAlt: 'CareerSync hackathon project preview',
+    shortDescription:
+      'A hackathon project focused on career development and helping users connect their skills with career opportunities.',
+    fullDescription:
+      'Built collaboratively with Team Atmiya Devs during the National Level Hackathon CODEManthan 3.0 & TECHSPRINT 2.0 (23–24 September 2026). CareerSync helps learners map their technical skills to structured career opportunities.',
+    tagline: 'Sync Your Skills. Shape Your Career.',
+    team: 'Atmiya Devs',
+    achievement:
+      'Certificate of Appreciation at National Level Hackathon CODEManthan 3.0 & TECHSPRINT 2.0, held on 23–24 September 2026.',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'Web Platform'],
+    architecture: 'Rapid hackathon prototype built with Team Atmiya Devs connecting user skill profiles to matched career pathways.',
+    features: [
+      'Skill-to-career mapping workflow',
+      'Team Atmiya Devs collaborative build',
+      'National Hackathon Certificate of Appreciation',
+      'Responsive modern user interface'
+    ],
+    githubUrl: 'https://github.com/MeetAj369/CareerSync',
+    githubLabel: 'View GitHub Repo',
+    liveUrl: null,
+    liveLabel: 'Demo Link Pending',
+    highlight: 'National Hackathon Recognition'
+  },
+  {
+    id: 'smart-attendance-system',
+    title: 'Smart Attendance System',
+    category: 'Academic',
+    status: 'Academic Project',
+    image: smartAttendanceImg,
+    imageAlt: 'Smart Attendance System conceptual preview placeholder',
+    shortDescription:
+      'An academic project focused on face-recognition-based attendance management.',
+    fullDescription:
+      'An academic project exploring automated attendance workflows using face recognition concepts to streamline student identity verification and reduce manual roll-call overhead.',
+    technologies: ['Computer Vision Concepts', 'Face Recognition', 'Database Logging'],
+    architecture: 'Conceptual student identity verification pipeline paired with automated attendance record logging.',
+    features: [
+      'Face-recognition-based attendance workflow',
+      'Student identity verification concept',
+      'Automated attendance record tracking',
+      'Preview placeholder ready for project screenshots'
+    ],
+    githubUrl: null,
+    githubLabel: 'Academic Repository Pending',
+    liveUrl: null,
+    liveLabel: 'Academic Prototype',
+    highlight: 'Academic Innovation'
+  }
+];
+
+export const upcomingProjects = [
+  {
+    id: 'upcoming-ai',
+    title: 'AI-Based Applications',
+    status: 'Upcoming Project',
+    category: 'Artificial Intelligence',
+    description:
+      'Exploring practical AI-powered web tools, intelligent assistants, and prompt-driven automation workflows built for real user problems.',
+    plannedStack: ['Python', 'AI APIs', 'ReactJS', 'Node.js']
+  },
+  {
+    id: 'upcoming-react',
+    title: 'Advanced ReactJS Applications',
+    status: 'Upcoming Project',
+    category: 'Frontend Architecture',
+    description:
+      'Building scalable single-page applications with reusable component systems, clean state management, routing, and modern UI animations.',
+    plannedStack: ['ReactJS', 'JavaScript ES6+', 'React Router', 'CSS Architecture']
+  },
+  {
+    id: 'upcoming-fullstack',
+    title: 'Full Stack Web Applications',
+    status: 'Upcoming Project',
+    category: 'Full Stack Engineering',
+    description:
+      'Designing end-to-end applications featuring RESTful APIs, authentication, relational databases, and cloud-ready deployment.',
+    plannedStack: ['ReactJS', 'Node.js', 'MySQL', 'REST APIs']
+  }
+];
