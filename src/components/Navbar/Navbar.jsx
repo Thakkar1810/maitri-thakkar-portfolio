@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Command, Menu, Terminal, X } from 'lucide-react';
+import { personalInfo } from '../../data/personalInfo';
 import ThemeToggle from '../ThemeToggle/ThemeToggle';
 import { scrollToSection } from '../../utils/scrollUtils';
 import './Navbar.css';
@@ -71,9 +72,17 @@ export default function Navbar({ activeSection, onOpenTerminal, onOpenPalette })
             aria-label="Maitri Thakkar Home"
           >
             <span className="navbar__logo" aria-hidden="true">
-              MT
+              {personalInfo.brandLogo ? (
+                <img
+                  src={personalInfo.brandLogo}
+                  alt=""
+                  className="navbar__logo-img"
+                />
+              ) : (
+                personalInfo.initials
+              )}
             </span>
-            <span>Maitri Thakkar</span>
+            <span>{personalInfo.fullName}</span>
           </a>
 
           <nav aria-label="Primary Navigation">

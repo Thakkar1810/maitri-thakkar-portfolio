@@ -1,3 +1,4 @@
+import { personalInfo } from '../../data/personalInfo';
 import './Loader.css';
 
 export default function Loader({ isDone }) {
@@ -9,7 +10,11 @@ export default function Loader({ isDone }) {
       aria-label="Loading Maitri Thakkar Portfolio"
     >
       <div className="loader-badge">
-        <span className="loader-initials">MT</span>
+        {personalInfo.brandLogo ? (
+          <img src={personalInfo.brandLogo} alt="" className="loader-logo-img" />
+        ) : (
+          <span className="loader-initials">MT</span>
+        )}
       </div>
       <div className="loader-bar-track" aria-hidden="true">
         <div className="loader-bar-fill" />

@@ -149,7 +149,11 @@ export default function Hero({ onResumeDownload, onOpenTerminal }) {
           {visualMode === 'profile' ? (
             <div className="hero__avatar-shell">
               <div className="hero__avatar-ring">
-                <div className="hero__avatar-inner">
+                <div
+                  className={`hero__avatar-inner ${
+                    personalInfo.profileImage ? 'hero__avatar-inner--photo' : ''
+                  }`}
+                >
                   {personalInfo.profileImage ? (
                     <img
                       src={personalInfo.profileImage}

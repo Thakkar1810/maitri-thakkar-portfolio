@@ -12,7 +12,15 @@ export default function Footer() {
           <div className="footer__brand">
             <div className="footer__logo-row">
               <span className="navbar__logo" aria-hidden="true">
-                {personalInfo.initials}
+                {personalInfo.brandLogo ? (
+                  <img
+                    src={personalInfo.brandLogo}
+                    alt=""
+                    className="navbar__logo-img"
+                  />
+                ) : (
+                  personalInfo.initials
+                )}
               </span>
               <span>{personalInfo.fullName}</span>
             </div>

@@ -1,6 +1,10 @@
+import profilePhoto from '../assets/images/maitri-profile.jpg';
+import brandLogo from '../assets/images/mt-logo.jpg';
+
 export const personalInfo = {
   fullName: 'Maitri Thakkar',
   initials: 'MT',
+  brandLogo,
   headline: 'Aspiring Software Engineer | Full Stack Developer | ReactJS Developer',
   heroGreeting: 'Hi, I’m',
   heroTitle: 'Aspiring Software Engineer',
@@ -19,8 +23,7 @@ export const personalInfo = {
   university: 'Charutar Vidya Mandal University (CVM University)',
   graduationPeriod: '2024–2027',
   cgpa: '8.50 / 10.0',
-  // Set profileImage to an imported local image path once available, e.g. import profileImg from '../assets/images/profile.jpg'
-  profileImage: null,
+  profileImage: profilePhoto,
   resume: {
     path: './resume/Maitri_Thakkar_Resume.pdf',
     fileName: 'Maitri_Thakkar_Resume.pdf'
