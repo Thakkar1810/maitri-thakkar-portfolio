@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Award,
   CheckCircle2,
@@ -6,6 +7,7 @@ import {
   ExternalLink,
   Eye,
   Github,
+  Globe,
   Layers,
   Rocket,
   Search,
@@ -186,57 +188,43 @@ export default function Projects({ externalProjectId, onClearExternalProject }) 
                   )}
 
                   <div className="project-card__actions">
+                    <Link to={project.demoPath} className="btn btn--primary">
+                      <Globe size={15} />
+                      View Website
+                    </Link>
+
                     <button
                       type="button"
-                      className="btn btn--primary"
+                      className="btn btn--secondary"
                       onClick={() => setSelectedProject(project)}
                     >
                       <Eye size={15} />
-                      View Details
+                      Details
                     </button>
 
-                    {project.githubUrl ? (
+                    {project.githubUrl && (
                       <a
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="btn btn--secondary"
+                        className="btn btn--outline"
                       >
                         <Github size={15} />
-                        {project.githubLabel}
+                        GitHub
                       </a>
-                    ) : (
-                      <button
-                        type="button"
-                        className="btn btn--secondary btn--disabled"
-                        disabled
-                        title="Repository link will be added once published"
-                      >
-                        <Github size={15} />
-                        {project.githubLabel}
-                      </button>
                     )}
 
-                    {project.liveUrl ? (
+                    {project.localWampUrl && (
                       <a
-                        href={project.liveUrl}
+                        href={project.localWampUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn btn--outline"
+                        title="Open local C:\wamp\www build when WAMP Server is running"
                       >
                         <ExternalLink size={15} />
-                        Live Demo
+                        Local WAMP
                       </a>
-                    ) : (
-                      <button
-                        type="button"
-                        className="btn btn--outline btn--disabled"
-                        disabled
-                        title="Live demo URL is not deployed yet"
-                      >
-                        <ExternalLink size={15} />
-                        {project.liveLabel}
-                      </button>
                     )}
                   </div>
                 </div>
@@ -365,38 +353,34 @@ export default function Projects({ externalProjectId, onClearExternalProject }) 
               </div>
 
               <div className="project-card__actions">
-                {selectedProject.githubUrl ? (
+                <Link to={selectedProject.demoPath} className="btn btn--primary">
+                  <Globe size={16} />
+                  View Website
+                </Link>
+
+                {selectedProject.githubUrl && (
                   <a
                     href={selectedProject.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn--primary"
+                    className="btn btn--secondary"
                   >
                     <Github size={16} />
                     {selectedProject.githubLabel}
                   </a>
-                ) : (
-                  <button type="button" className="btn btn--secondary btn--disabled" disabled>
-                    <Github size={16} />
-                    {selectedProject.githubLabel}
-                  </button>
                 )}
 
-                {selectedProject.liveUrl ? (
+                {selectedProject.localWampUrl && (
                   <a
-                    href={selectedProject.liveUrl}
+                    href={selectedProject.localWampUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn--outline"
+                    title="Open local C:\wamp\www build when WAMP Server is running"
                   >
                     <ExternalLink size={16} />
-                    Live Demo
+                    Local WAMP ({selectedProject.localWampUrl.replace('http://localhost/', '')})
                   </a>
-                ) : (
-                  <button type="button" className="btn btn--outline btn--disabled" disabled>
-                    <ExternalLink size={16} />
-                    {selectedProject.liveLabel}
-                  </button>
                 )}
               </div>
             </div>

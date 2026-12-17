@@ -1,0 +1,737 @@
+export const wampDemoConfigs = {
+  qwiksy: {
+    id: 'qwiksy',
+    brandName: 'Qwiksy',
+    brandTag: 'Authentic Gujarati Premixes • Since 1991',
+    localWampUrl: 'http://localhost/Qwiksy/',
+    theme: {
+      headerBg: '#122A4D',
+      headerText: '#FFFFFF',
+      accent: '#F5821F',
+      accentText: '#FFFFFF',
+      pageBg: '#F8FAFC',
+      surfaceBg: '#FFFFFF',
+      heroGradient: 'linear-gradient(135deg, #0D1117 0%, #122A4D 55%, #1E3D6B 100%)',
+      heroText: '#FFFFFF',
+      mutedText: '#64748B'
+    },
+    hero: {
+      eyebrow: 'Shree Ram Flour Mill • Qwiksy Brand',
+      title: 'Homemade Gujarati Taste in 10 Minutes',
+      subtitle:
+        'Ready-to-cook premix flours crafted with zero preservatives — Thepla, Khichu, Handvo, Dhokla, Khaman, Gota & more.',
+      heroImage: './demos/qwiksy/thepla.jpg',
+      logoImage: './demos/qwiksy/logo.jpg',
+      badges: ['100% Vegetarian', 'Zero Preservatives', 'Est. 1991']
+    },
+    comboBanner: {
+      badge: 'SPECIAL COMBO OFFER',
+      title: 'Festival Family Combo Pack — Thepla + Khichu + Gota Premix',
+      price: 199,
+      originalPrice: 300,
+      description: 'Best-selling trio bundle from qwiksy_db with instant invoice generation.'
+    },
+    categories: [
+      'All',
+      'Breakfast Collection',
+      'Traditional Gujarati',
+      'Steam and Serve',
+      'Fry and Enjoy',
+      'Qwiksy Innovations'
+    ],
+    products: [
+      {
+        id: 1,
+        name: 'Thepla Premix',
+        price: 110,
+        category: 'Breakfast Collection',
+        badge: 'Best Seller',
+        status: 'Available',
+        stock: 49,
+        image: './demos/qwiksy/thepla.jpg',
+        description: 'Just add water and roll — soft, spiced Theplas in minutes.'
+      },
+      {
+        id: 2,
+        name: 'Khichu Premix',
+        price: 90,
+        category: 'Traditional Gujarati',
+        badge: 'Family Favorite',
+        status: 'Available',
+        stock: 59,
+        image: './demos/flourmill/riceflour.jpg',
+        description: 'Steam and season — the comforting home-style Khichu.'
+      },
+      {
+        id: 3,
+        name: 'Handvo Premix',
+        price: 130,
+        category: 'Traditional Gujarati',
+        badge: '100% Vegetarian',
+        status: 'Available',
+        stock: 40,
+        image: './demos/flourmill/handvo.jpg',
+        description: 'Savoury baked Handvo, no overnight fermentation needed.'
+      },
+      {
+        id: 4,
+        name: 'Dhokla Premix',
+        price: 95,
+        category: 'Steam and Serve',
+        badge: 'Best Seller',
+        status: 'Available',
+        stock: 70,
+        image: './demos/flourmill/idli.jpg',
+        description: 'Soft, spongy Dhokla ready in 10 minutes flat.'
+      },
+      {
+        id: 5,
+        name: 'Khaman Premix',
+        price: 95,
+        category: 'Steam and Serve',
+        badge: 'Ready in 10 Min',
+        status: 'Available',
+        stock: 55,
+        image: './demos/flourmill/chana.jpg',
+        description: 'Fluffy, tangy Khaman — a classic Gujarati favourite.'
+      },
+      {
+        id: 6,
+        name: 'Gota Premix',
+        price: 100,
+        category: 'Fry and Enjoy',
+        badge: 'Trending',
+        status: 'Available',
+        stock: 44,
+        image: './demos/flourmill/Vada.jpg',
+        description: 'Crispy monsoon-special Gota, ready to fry.'
+      },
+      {
+        id: 7,
+        name: 'Kathiyawadi Vada Premix',
+        price: 105,
+        category: 'Fry and Enjoy',
+        badge: 'Healthy Choice',
+        status: 'Available',
+        stock: 35,
+        image: './demos/flourmill/Vada.jpg',
+        description: 'Spicy, crunchy Kathiyawadi-style Vada.'
+      },
+      {
+        id: 8,
+        name: 'Bhajiya Mix',
+        price: 85,
+        category: 'Fry and Enjoy',
+        badge: 'Easy to Cook',
+        status: 'Available',
+        stock: 80,
+        image: './demos/flourmill/chorafli.jpg',
+        description: 'Crispy Bhajiya for rainy days and evening chai.'
+      },
+      {
+        id: 9,
+        name: 'Dahi Vada Premix',
+        price: 115,
+        category: 'Qwiksy Innovations',
+        badge: 'New Launch',
+        status: 'Coming Soon',
+        stock: 0,
+        image: './demos/flourmill/papdi.jpg',
+        description: 'Soft melt-in-mouth Dahi Vada — launching soon!'
+      }
+    ],
+    reviews: [
+      {
+        author: 'Priya Shah',
+        product: 'Thepla Premix',
+        rating: 5,
+        text: 'Absolutely loved the Thepla Premix! Soft, perfectly spiced, and ready in minutes.'
+      },
+      {
+        author: 'Meera Desai',
+        product: 'Khichu Premix',
+        rating: 4,
+        text: 'Khichu Premix is excellent! Quick to prepare and authentic Gujarati taste.'
+      },
+      {
+        author: 'Ashok Trivedi',
+        product: 'Gota Premix',
+        rating: 5,
+        text: 'Crispy on the outside, soft inside. Our family loves it with green chutney!'
+      }
+    ],
+    initialOrders: [
+      {
+        id: 'QWK-101',
+        customer: 'Priya Shah',
+        items: 'Special Combo Offer (Thepla + Khichu + Gota)',
+        total: 199,
+        payment: 'Cash on Delivery',
+        status: 'Pending',
+        date: '2026-07-21'
+      },
+      {
+        id: 'QWK-102',
+        customer: 'Nisha Mehta',
+        items: 'Handvo Premix × 2, Dhokla Premix × 1',
+        total: 355,
+        payment: 'UPI / Online',
+        status: 'Delivered',
+        date: '2026-07-20'
+      }
+    ]
+  },
+
+  'shree-ram-flour-mill': {
+    id: 'shree-ram-flour-mill',
+    brandName: 'Shree Ram Flour Mill',
+    brandTag: 'Pure Stone-Ground Flours • Established 1991',
+    localWampUrl: 'http://localhost/Flourmill_FINAL/',
+    theme: {
+      headerBg: '#4A2A1F',
+      headerText: '#FFFFFF',
+      accent: '#D79A3E',
+      accentText: '#FFFFFF',
+      pageBg: '#FFFBF2',
+      surfaceBg: '#FFFFFF',
+      heroGradient: 'linear-gradient(135deg, #FFF7E6 0%, #F3E0B8 100%)',
+      heroText: '#4A2A1F',
+      mutedText: '#7A6A55'
+    },
+    hero: {
+      eyebrow: 'Trusted Heritage Since 1991',
+      title: 'Freshly Milled Flours Delivered to Your Kitchen',
+      subtitle:
+        'From Sharbati & Bhaliya Wheat to Bajra, Ragi, Jowar, Multigrain, and ready-to-cook Gujarati premixes with pure-PHP PDF invoicing.',
+      heroImage: './demos/flourmill/home.jpg',
+      logoImage: './demos/flourmill/logo.jpg',
+      badges: ['Est. 1991', '20+ Flour Varieties', 'Pure PHP Invoice Engine']
+    },
+    categories: ['All', 'wheat', 'millet', 'pulse', 'special'],
+    products: [
+      {
+        id: 1,
+        name: 'Regular Wheat Flour',
+        price: 40,
+        category: 'wheat',
+        badge: 'Daily Essential',
+        status: 'Available',
+        stock: 90,
+        image: './demos/flourmill/r wheat flour.jpg',
+        description: 'Everyday freshly stone-milled whole wheat flour (1 kg).'
+      },
+      {
+        id: 2,
+        name: 'Sharbati Wheat Flour',
+        price: 50,
+        category: 'wheat',
+        badge: 'Best Seller',
+        status: 'Available',
+        stock: 75,
+        image: './demos/flourmill/wheat flour.jpg',
+        description: 'Premium MP Sharbati wheat for soft, sweet rotis (1 kg).'
+      },
+      {
+        id: 3,
+        name: 'Bhaliya Wheat Flour',
+        price: 80,
+        category: 'wheat',
+        badge: 'Gujarat GI Grade',
+        status: 'Available',
+        stock: 48,
+        image: './demos/flourmill/wheat flour.jpg',
+        description: 'Rich, nutrient-dense Bhaliya wheat flour (1 kg).'
+      },
+      {
+        id: 4,
+        name: 'Bhakhri Wheat Flour',
+        price: 60,
+        category: 'wheat',
+        badge: 'Coarse Grind',
+        status: 'Available',
+        stock: 60,
+        image: './demos/flourmill/bhakhriflour.jpg',
+        description: 'Coarsely milled flour for crisp traditional Gujarati bhakhri.'
+      },
+      {
+        id: 5,
+        name: 'Bajra Flour',
+        price: 50,
+        category: 'millet',
+        badge: 'Winter Staple',
+        status: 'Available',
+        stock: 65,
+        image: './demos/flourmill/bajriflourrrrr.jpg',
+        description: 'Fresh pearl millet flour milled in small batches.'
+      },
+      {
+        id: 6,
+        name: 'Ragi Flour',
+        price: 80,
+        category: 'millet',
+        badge: 'High Calcium',
+        status: 'Available',
+        stock: 45,
+        image: './demos/flourmill/ragi.jpg',
+        description: 'Wholesome finger millet flour for rotis, porridge & malt.'
+      },
+      {
+        id: 7,
+        name: 'Jowar Flour',
+        price: 60,
+        category: 'millet',
+        badge: 'Gluten Free',
+        status: 'Available',
+        stock: 50,
+        image: './demos/flourmill/jowarr.jpg',
+        description: 'Clean, finely milled sorghum flour.'
+      },
+      {
+        id: 8,
+        name: 'Jav Flour (Barley)',
+        price: 80,
+        category: 'millet',
+        badge: 'Cooling Grain',
+        status: 'Available',
+        stock: 30,
+        image: './demos/flourmill/javv.jpg',
+        description: 'Nutritious barley flour for wholesome daily meals.'
+      },
+      {
+        id: 9,
+        name: 'Chana Dal Flour (Besan)',
+        price: 100,
+        category: 'pulse',
+        badge: 'Pure Besan',
+        status: 'Available',
+        stock: 70,
+        image: './demos/flourmill/chana.jpg',
+        description: '100% pure chickpea flour with rich aroma.'
+      },
+      {
+        id: 10,
+        name: 'Mathiya Flour',
+        price: 100,
+        category: 'pulse',
+        badge: 'Festive Mix',
+        status: 'Available',
+        stock: 42,
+        image: './demos/flourmill/mathiy.jpg',
+        description: 'Traditional spiced mathiya pulse flour blend.'
+      },
+      {
+        id: 11,
+        name: 'Chorafali Flour',
+        price: 120,
+        category: 'pulse',
+        badge: 'Festive Special',
+        status: 'Available',
+        stock: 35,
+        image: './demos/flourmill/chorafli.jpg',
+        description: 'Authentic Diwali chorafali flour mix.'
+      },
+      {
+        id: 12,
+        name: 'Adadiya Pak Flour',
+        price: 140,
+        category: 'pulse',
+        badge: 'Winter Tonic',
+        status: 'Available',
+        stock: 28,
+        image: './demos/flourmill/Adadiya flour.jpg',
+        description: 'Coarse urad dal flour tailored for winter Adadiya Pak.'
+      },
+      {
+        id: 13,
+        name: 'Multi Grain Flour',
+        price: 80,
+        category: 'special',
+        badge: '7-Grain Blend',
+        status: 'Available',
+        stock: 64,
+        image: './demos/flourmill/multigrain.jpg',
+        description: 'Balanced blend of wheat, jowar, bajra, ragi, oats & chana.'
+      },
+      {
+        id: 14,
+        name: 'Ready to Cook Thepla Flour',
+        price: 100,
+        category: 'special',
+        badge: 'Popular',
+        status: 'Available',
+        stock: 52,
+        image: './demos/flourmill/Thepla.jpg',
+        description: 'Pre-seasoned whole wheat blend for instant methi theplas.'
+      },
+      {
+        id: 15,
+        name: 'Handvo Flour',
+        price: 80,
+        category: 'special',
+        badge: 'Traditional',
+        status: 'Available',
+        stock: 45,
+        image: './demos/flourmill/handvo.jpg',
+        description: 'Coarse rice and lentil flour blend for savoury Handvo.'
+      },
+      {
+        id: 16,
+        name: 'Idli Flour',
+        price: 60,
+        category: 'special',
+        badge: 'South Indian',
+        status: 'Available',
+        stock: 58,
+        image: './demos/flourmill/idlii.jpg',
+        description: 'Steamed fluffy idli batter flour.'
+      }
+    ],
+    reviews: [
+      {
+        author: 'Ramesh Patel',
+        product: 'Sharbati Wheat Flour',
+        rating: 5,
+        text: 'Buying from Shree Ram Flour Mill for years — unbeatable freshness and purity.'
+      },
+      {
+        author: 'Komal Dave',
+        product: 'Multi Grain Flour',
+        rating: 5,
+        text: 'Clean packaging, timely delivery, and printable PDF invoices right after checkout.'
+      }
+    ],
+    initialOrders: [
+      {
+        id: 'SRFM-204',
+        customer: 'Ramesh Patel',
+        items: 'Sharbati Wheat Flour × 5, Bajra Flour × 2',
+        total: 350,
+        payment: 'Cash on Delivery',
+        status: 'Pending',
+        date: '2026-03-04'
+      },
+      {
+        id: 'SRFM-205',
+        customer: 'Komal Dave',
+        items: 'Multi Grain Flour × 3, Chana Dal Flour × 1',
+        total: 340,
+        payment: 'UPI',
+        status: 'Delivered',
+        date: '2026-03-02'
+      }
+    ]
+  },
+
+  'baklend-bakery': {
+    id: 'baklend-bakery',
+    brandName: 'Baklend Bakery',
+    brandTag: 'Freshly Baked Breads, Cakes, Cookies & Pastries',
+    localWampUrl: 'http://localhost/baklend_bakery/',
+    theme: {
+      headerBg: '#2B160A',
+      headerText: '#FFFFFF',
+      accent: '#E8A33D',
+      accentText: '#2B160A',
+      pageBg: '#FBF3E7',
+      surfaceBg: '#FFFFFF',
+      heroGradient: 'linear-gradient(120deg, #241207 0%, #3A2010 100%)',
+      heroText: '#FBF3E7',
+      mutedText: '#7A5B47'
+    },
+    hero: {
+      eyebrow: 'Fresh Out of the Oven Every Morning',
+      title: 'Artisanal Breads, Cakes & Tea-Time Cookies',
+      subtitle:
+        'Full-stack bakery e-commerce platform built on baklend_db with category filtering, customer addresses, order checkout, invoices, and admin product management.',
+      heroImage: './demos/baklend/home.jpg',
+      logoImage: './demos/baklend/cake.jpg',
+      badges: ['Daily Fresh Bake', '4 Bakery Categories', 'Admin & Invoices']
+    },
+    categories: ['All', 'Breads', 'Cakes', 'Cookies', 'Pastries'],
+    products: [
+      {
+        id: 1,
+        name: 'White Bread Loaf',
+        price: 45,
+        category: 'Breads',
+        badge: 'Morning Fresh',
+        status: 'Available',
+        stock: 40,
+        image: './demos/baklend/bread.jpg',
+        description: 'Soft and fluffy everyday white bread, baked fresh every morning.'
+      },
+      {
+        id: 2,
+        name: 'Soft Dinner Buns (Pack of 6)',
+        price: 60,
+        category: 'Breads',
+        badge: 'Pack of 6',
+        status: 'Available',
+        stock: 35,
+        image: './demos/baklend/bun.jpg',
+        description: 'Light, fluffy buns perfect for burgers or dinner rolls.'
+      },
+      {
+        id: 3,
+        name: 'Chocolate Truffle Cake',
+        price: 450,
+        category: 'Cakes',
+        badge: 'Best Seller',
+        status: 'Available',
+        stock: 15,
+        image: './demos/baklend/cake.jpg',
+        description: 'Rich chocolate sponge layered with truffle cream, 500g.'
+      },
+      {
+        id: 4,
+        name: 'Butter Cookies',
+        price: 90,
+        category: 'Cookies',
+        badge: '250g Pack',
+        status: 'Available',
+        stock: 50,
+        image: './demos/baklend/biscuit.jpg',
+        description: 'Crisp, melt-in-the-mouth butter cookies, 250g pack.'
+      },
+      {
+        id: 5,
+        name: 'Marie Biscuits',
+        price: 40,
+        category: 'Cookies',
+        badge: 'Tea Time',
+        status: 'Available',
+        stock: 60,
+        image: './demos/baklend/biscuits.jpg',
+        description: 'Classic light and crunchy tea-time biscuits, 200g pack.'
+      },
+      {
+        id: 6,
+        name: 'Cream Puff Pastry',
+        price: 35,
+        category: 'Pastries',
+        badge: 'Fresh Cream',
+        status: 'Available',
+        stock: 25,
+        image: './demos/baklend/bun.jpg',
+        description: 'Flaky pastry filled with sweet cream, sold per piece.'
+      },
+      {
+        id: 7,
+        name: 'Veg Puff',
+        price: 30,
+        category: 'Pastries',
+        badge: 'Oven Crisp',
+        status: 'Available',
+        stock: 30,
+        image: './demos/baklend/bread.jpg',
+        description: 'Golden, flaky puff pastry with a spiced vegetable filling.'
+      },
+      {
+        id: 8,
+        name: 'Vanilla Cake',
+        price: 400,
+        category: 'Cakes',
+        badge: '500g Classic',
+        status: 'Available',
+        stock: 12,
+        image: './demos/baklend/cake.jpg',
+        description: 'Soft vanilla sponge cake with buttercream frosting, 500g.'
+      }
+    ],
+    reviews: [
+      {
+        author: 'Sneha Joshi',
+        product: 'Chocolate Truffle Cake',
+        rating: 5,
+        text: 'Ordered for a birthday celebration — super moist sponge and rich ganache!'
+      },
+      {
+        author: 'Devanshi Mehta',
+        product: 'Butter Cookies',
+        rating: 5,
+        text: 'Crisp, buttery, and fresh right out of the box.'
+      }
+    ],
+    initialOrders: [
+      {
+        id: 'BKL-301',
+        customer: 'Sneha Joshi',
+        items: 'Chocolate Truffle Cake × 1, Butter Cookies × 2',
+        total: 630,
+        payment: 'Online / UPI',
+        status: 'Pending',
+        date: '2026-11-20'
+      }
+    ]
+  },
+
+  'freshcart-grocery': {
+    id: 'freshcart-grocery',
+    brandName: 'FreshCart',
+    brandTag: 'Fresh Groceries Delivered to Your Doorstep',
+    localWampUrl: 'http://localhost/grocerystore/',
+    theme: {
+      headerBg: '#0288D1',
+      headerText: '#FFFFFF',
+      accent: '#43A047',
+      accentText: '#FFFFFF',
+      pageBg: '#E3F2FD',
+      surfaceBg: '#FFFFFF',
+      heroGradient: 'linear-gradient(135deg, #01579B 0%, #0288D1 60%, #26A69A 100%)',
+      heroText: '#FFFFFF',
+      mutedText: '#475569'
+    },
+    hero: {
+      eyebrow: 'Daily Essentials Storefront',
+      title: 'Farm-Fresh Fruits, Veggies, Dairy & Pantry Staples',
+      subtitle:
+        'End-to-end online grocery platform with live cart badge counts, one-click Buy Now checkout, address saving, invoices, and admin dashboard.',
+      heroImage: './demos/freshcart/home.jpg',
+      logoImage: './demos/freshcart/apple.jpg',
+      badges: ['5 Fresh Categories', 'Instant Cart & Buy Now', 'Admin Dashboard']
+    },
+    categories: ['All', 'Fruits', 'Vegetables', 'Dairy', 'Snacks', 'Bakery'],
+    products: [
+      {
+        id: 1,
+        name: 'Fresh Red Apples (1 kg)',
+        price: 160,
+        category: 'Fruits',
+        badge: 'Farm Fresh',
+        status: 'Available',
+        stock: 50,
+        image: './demos/freshcart/apple.jpg',
+        description: 'Crisp, juicy Kashmiri red apples packed fresh.'
+      },
+      {
+        id: 2,
+        name: 'Ripe Bananas (1 Dozen)',
+        price: 60,
+        category: 'Fruits',
+        badge: 'Daily Pick',
+        status: 'Available',
+        stock: 80,
+        image: './demos/freshcart/banana.jpg',
+        description: 'Naturally ripened potassium-rich bananas.'
+      },
+      {
+        id: 3,
+        name: 'Alphonso Mangoes (1 kg)',
+        price: 220,
+        category: 'Fruits',
+        badge: 'Seasonal Best',
+        status: 'Available',
+        stock: 30,
+        image: './demos/freshcart/mango.jpg',
+        description: 'Sweet aromatic seasonal mangoes.'
+      },
+      {
+        id: 4,
+        name: 'Farm Tomatoes (1 kg)',
+        price: 40,
+        category: 'Vegetables',
+        badge: 'Fresh Harvest',
+        status: 'Available',
+        stock: 90,
+        image: './demos/freshcart/tomato.jpg',
+        description: 'Firm, ripe red tomatoes for everyday cooking.'
+      },
+      {
+        id: 5,
+        name: 'Potatoes (1 kg)',
+        price: 35,
+        category: 'Vegetables',
+        badge: 'Kitchen Staple',
+        status: 'Available',
+        stock: 120,
+        image: './demos/freshcart/potato.jpg',
+        description: 'Clean, sorted farm potatoes.'
+      },
+      {
+        id: 6,
+        name: 'Red Onions (1 kg)',
+        price: 45,
+        category: 'Vegetables',
+        badge: 'Fresh Stock',
+        status: 'Available',
+        stock: 110,
+        image: './demos/freshcart/onion.jpg',
+        description: 'Crisp red onions for salads and curries.'
+      },
+      {
+        id: 7,
+        name: 'Fresh Milk (1 Litre)',
+        price: 64,
+        category: 'Dairy',
+        badge: 'Morning Delivery',
+        status: 'Available',
+        stock: 70,
+        image: './demos/freshcart/milk.jpg',
+        description: 'Pasteurized full-cream dairy milk.'
+      },
+      {
+        id: 8,
+        name: 'Fresh Malai Paneer (200g)',
+        price: 95,
+        category: 'Dairy',
+        badge: 'High Protein',
+        status: 'Available',
+        stock: 40,
+        image: './demos/freshcart/paneer.jpg',
+        description: 'Soft, fresh cottage cheese block.'
+      },
+      {
+        id: 9,
+        name: 'Salted Table Butter (100g)',
+        price: 58,
+        category: 'Dairy',
+        badge: 'Rich & Creamy',
+        status: 'Available',
+        stock: 55,
+        image: './demos/freshcart/butter.jpg',
+        description: 'Smooth dairy butter for toast and baking.'
+      },
+      {
+        id: 10,
+        name: 'Crispy Potato Chips',
+        price: 25,
+        category: 'Snacks',
+        badge: 'Snack Time',
+        status: 'Available',
+        stock: 95,
+        image: './demos/freshcart/chips.jpg',
+        description: 'Lightly salted kettle-style crunchy potato wafers.'
+      },
+      {
+        id: 11,
+        name: 'Fresh Sandwich Bread',
+        price: 45,
+        category: 'Bakery',
+        badge: 'Soft Slice',
+        status: 'Available',
+        stock: 45,
+        image: './demos/freshcart/bread.jpg',
+        description: 'Soft baked sliced loaf for breakfast toasts.'
+      }
+    ],
+    reviews: [
+      {
+        author: 'Neha Bhatt',
+        product: 'Fresh Malai Paneer',
+        rating: 5,
+        text: 'Super soft paneer and crisp vegetables delivered within an hour!'
+      }
+    ],
+    initialOrders: [
+      {
+        id: 'FC-409',
+        customer: 'Neha Bhatt',
+        items: 'Red Apples × 1, Fresh Milk × 2, Malai Paneer × 1',
+        total: 383,
+        payment: 'UPI / Online',
+        status: 'Delivered',
+        date: '2026-11-20'
+      }
+    ]
+  }
+};

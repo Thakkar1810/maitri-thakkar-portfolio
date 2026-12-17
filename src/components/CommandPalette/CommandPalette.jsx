@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Compass,
   Copy,
   FileText,
   FolderKanban,
+  Globe,
   Moon,
   Search,
   Sun,
@@ -25,6 +27,7 @@ export default function CommandPalette({
   onOpenProject
 }) {
   const { theme, toggleTheme } = useTheme();
+  const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -39,16 +42,25 @@ export default function CommandPalette({
       run: () => scrollToSection(item.id)
     }));
 
-    const projectActions = featuredProjects.map((project) => ({
-      id: `proj-${project.id}`,
-      label: `Inspect Project: ${project.title}`,
-      group: 'Projects',
-      icon: FolderKanban,
-      run: () => {
-        scrollToSection('projects');
-        onOpenProject?.(project.id);
+    const projectActions = featuredProjects.flatMap((project) => [
+      {
+        id: `demo-${project.id}`,
+        label: `View Website: ${project.title}`,
+        group: 'Live Websites',
+        icon: Globe,
+        run: () => navigate(project.demoPath)
+      },
+      {
+        id: `proj-${project.id}`,
+        label: `Inspect Project Details: ${project.title}`,
+        group: 'Projects',
+        icon: FolderKanban,
+        run: () => {
+          scrollToSection('projects');
+          onOpenProject?.(project.id);
+        }
       }
-    }));
+    ]);
 
     const utilityActions = [
       {
@@ -86,7 +98,7 @@ export default function CommandPalette({
     ];
 
     return [...navActions, ...projectActions, ...utilityActions];
-  }, [theme, toggleTheme, onOpenTerminal, onViewResume, onOpenProject]);
+  }, [theme, toggleTheme, onOpenTerminal, onViewResume, onOpenProject, navigate]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

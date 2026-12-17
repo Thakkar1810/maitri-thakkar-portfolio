@@ -31,8 +31,11 @@ export const featuredProjects = [
     ],
     githubUrl: null,
     githubLabel: 'Private / Local Academic Build',
+    demoPath: '/demo/qwiksy',
+    localWampUrl: 'http://localhost/Qwiksy/',
+    shortTabLabel: 'Qwiksy',
     liveUrl: null,
-    liveLabel: 'Local WAMP Deployment',
+    liveLabel: 'View Website',
     highlight: 'E-Commerce & Admin Platform'
   },
   {
@@ -58,8 +61,11 @@ export const featuredProjects = [
     ],
     githubUrl: null,
     githubLabel: 'Private / Local Business Build',
+    demoPath: '/demo/shree-ram-flour-mill',
+    localWampUrl: 'http://localhost/Flourmill_FINAL/',
+    shortTabLabel: 'Flour Mill',
     liveUrl: null,
-    liveLabel: 'Local Server Project',
+    liveLabel: 'View Website',
     highlight: 'Business & Order Portal'
   },
   {
@@ -85,8 +91,11 @@ export const featuredProjects = [
     ],
     githubUrl: null,
     githubLabel: 'Local WAMP Project',
+    demoPath: '/demo/baklend-bakery',
+    localWampUrl: 'http://localhost/baklend_bakery/',
+    shortTabLabel: 'Baklend',
     liveUrl: null,
-    liveLabel: 'WAMP Server Ready',
+    liveLabel: 'View Website',
     highlight: 'Bakery E-Commerce Suite'
   },
   {
@@ -112,8 +121,11 @@ export const featuredProjects = [
     ],
     githubUrl: null,
     githubLabel: 'Local WAMP Project',
+    demoPath: '/demo/freshcart-grocery',
+    localWampUrl: 'http://localhost/grocerystore/',
+    shortTabLabel: 'FreshCart',
     liveUrl: null,
-    liveLabel: 'WAMP Server Ready',
+    liveLabel: 'View Website',
     highlight: 'Grocery E-Commerce Platform'
   },
   {
@@ -141,8 +153,10 @@ export const featuredProjects = [
     ],
     githubUrl: 'https://github.com/MeetAj369/CareerSync',
     githubLabel: 'View GitHub Repo',
+    demoPath: '/demo/careersync',
+    shortTabLabel: 'CareerSync',
     liveUrl: null,
-    liveLabel: 'Demo Link Pending',
+    liveLabel: 'View Website',
     highlight: 'National Hackathon Recognition'
   },
   {
@@ -151,24 +165,26 @@ export const featuredProjects = [
     category: 'Academic',
     status: 'Academic Project',
     image: smartAttendanceImg,
-    imageAlt: 'Smart Attendance System conceptual preview placeholder',
+    imageAlt: 'Smart Attendance System biometric face recognition app preview',
     shortDescription:
-      'An academic project focused on face-recognition-based attendance management.',
+      'An academic face-recognition attendance web app featuring live webcam or AI scan simulation, student enrollment, analytics, and CSV attendance export.',
     fullDescription:
-      'An academic project exploring automated attendance workflows using face recognition concepts to streamline student identity verification and reduce manual roll-call overhead.',
-    technologies: ['Computer Vision Concepts', 'Face Recognition', 'Database Logging'],
-    architecture: 'Conceptual student identity verification pipeline paired with automated attendance record logging.',
+      'An interactive academic face-recognition attendance management portal. Supports live browser webcam verification or simulated AI face-landmark scanning, real-time Present/Late/Absent roll-call tracking across BCA subjects, new student enrollment, and one-click CSV attendance report exports.',
+    technologies: ['ReactJS', 'WebRTC Camera API', 'Face Recognition UI', 'Attendance Analytics'],
+    architecture: 'Interactive client biometric scanner UI with live/simulated webcam feed, student roster state, and CSV export generator.',
     features: [
-      'Face-recognition-based attendance workflow',
-      'Student identity verification concept',
-      'Automated attendance record tracking',
-      'Preview placeholder ready for project screenshots'
+      'Live Webcam & AI Face Scan Simulation',
+      'Student biometric enrollment & verification',
+      'Present / Late / Absent real-time analytics',
+      '1-Click CSV attendance sheet download'
     ],
     githubUrl: null,
-    githubLabel: 'Academic Repository Pending',
+    githubLabel: 'Interactive Web Build',
+    demoPath: '/demo/smart-attendance-system',
+    shortTabLabel: 'Attendance',
     liveUrl: null,
-    liveLabel: 'Academic Prototype',
-    highlight: 'Academic Innovation'
+    liveLabel: 'View Website',
+    highlight: 'Interactive Academic Web App'
   }
 ];
 
