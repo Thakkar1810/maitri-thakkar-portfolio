@@ -81,7 +81,7 @@ export const wampDemoConfigs = {
         badge: 'Best Seller',
         status: 'Available',
         stock: 70,
-        image: './demos/flourmill/idli.jpg',
+        image: './demos/flourmill/idlii.jpg',
         description: 'Soft, spongy Dhokla ready in 10 minutes flat.'
       },
       {
