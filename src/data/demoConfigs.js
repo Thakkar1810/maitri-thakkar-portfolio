@@ -71,7 +71,7 @@ export const wampDemoConfigs = {
         badge: 'Family Favorite',
         status: 'Available',
         stock: 59,
-        image: './demos/flourmill/riceflour.jpg',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Khichu.JPG?width=800',
         description: 'Steam and season — the comforting home-style Khichu.'
       },
       {
@@ -82,7 +82,7 @@ export const wampDemoConfigs = {
         badge: '100% Vegetarian',
         status: 'Available',
         stock: 40,
-        image: './demos/flourmill/handvo.jpg',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Handvo_Gujarati_Food.jpg?width=800',
         description: 'Savoury baked Handvo, no overnight fermentation needed.'
       },
       {
@@ -93,7 +93,7 @@ export const wampDemoConfigs = {
         badge: 'Best Seller',
         status: 'Available',
         stock: 70,
-        image: './demos/flourmill/idlii.jpg',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/White_Dhokla.jpg?width=800',
         description: 'Soft, spongy Dhokla ready in 10 minutes flat.'
       },
       {
@@ -104,7 +104,7 @@ export const wampDemoConfigs = {
         badge: 'Ready in 10 Min',
         status: 'Available',
         stock: 55,
-        image: './demos/flourmill/chana.jpg',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Gujarati_Dhokla_(Khaman_Dhokla).jpg?width=800',
         description: 'Fluffy, tangy Khaman — a classic Gujarati favourite.'
       },
       {
@@ -115,7 +115,7 @@ export const wampDemoConfigs = {
         badge: 'Trending',
         status: 'Available',
         stock: 44,
-        image: './demos/flourmill/Vada.jpg',
+        image: 'https://img-global.cpcdn.com/recipes/5c251c041566e1b1/751x532cq70/dakor-na-gota-gujarati-gram-flour-fritters-recipe-main-photo.jpg',
         description: 'Crispy monsoon-special Gota, ready to fry.'
       },
       {
@@ -126,7 +126,7 @@ export const wampDemoConfigs = {
         badge: 'Healthy Choice',
         status: 'Available',
         stock: 35,
-        image: './demos/flourmill/Vada.jpg',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Vada_Food.jpg?width=800',
         description: 'Spicy, crunchy Kathiyawadi-style Vada.'
       },
       {
@@ -137,7 +137,7 @@ export const wampDemoConfigs = {
         badge: 'Easy to Cook',
         status: 'Available',
         stock: 80,
-        image: './demos/flourmill/chorafli.jpg',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pakora.jpg?width=800',
         description: 'Crispy Bhajiya for rainy days and evening chai.'
       },
       {
@@ -148,7 +148,7 @@ export const wampDemoConfigs = {
         badge: 'New Launch',
         status: 'Coming Soon',
         stock: 0,
-        image: './demos/flourmill/papdi.jpg',
+        image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Dahi_vada.jpg?width=800',
         description: 'Soft melt-in-mouth Dahi Vada — launching soon!'
       }
     ],
