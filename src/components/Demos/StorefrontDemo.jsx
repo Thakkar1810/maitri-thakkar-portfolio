@@ -19,6 +19,8 @@ export default function StorefrontDemo({ config }) {
   const [wishlist, setWishlist] = useState([]);
   const [orders, setOrders] = useState(config.initialOrders);
   const [latestInvoice, setLatestInvoice] = useState(null);
+  const [darkMode, setDarkMode] = useState(false);
+  const [authMode, setAuthMode] = useState('login');
   const [checkoutForm, setCheckoutForm] = useState({
     fullName: 'Aarav Patel',
     city: 'Anand, Gujarat',
@@ -91,6 +93,10 @@ export default function StorefrontDemo({ config }) {
   };
 
   const { theme } = config;
+  const ui = config.ui || {};
+  const headerBg = darkMode ? '#1C2533' : (ui.headerBg || theme.headerBg);
+  const headerText = darkMode ? '#F8FAFC' : (ui.headerText || theme.headerText);
+  const navText = darkMode ? '#F8FAFC' : (ui.navText || headerText);
 
   const scrollToId = (id) => {
     setActiveTab('store');
@@ -109,94 +115,174 @@ export default function StorefrontDemo({ config }) {
 
   return (
     <div className="sf-wrap" style={{ background: theme.pageBg, fontFamily: config.fontFamily }}>
-      {config.topBar && <div className="sf-topbar" style={{ background: theme.headerBg, color: theme.headerText }}>{config.topBar}</div>}
-      {/* Storefront Header */}
-      <header
-        className="sf-header"
-        style={{ background: theme.headerBg, color: theme.headerText }}
-      >
+      {config.topBar && (
+        <div className={`sf-topbar ${ui.marquee ? 'sf-topbar--marquee' : ''}`} style={{ background: ui.topBarBg || theme.headerBg, color: ui.topBarText || '#fff' }}>
+          {ui.marquee ? (
+            <div className="sf-marquee-track">
+              <span>{config.topBar} &nbsp;•&nbsp; </span>
+              <span>{config.topBar} &nbsp;•&nbsp; </span>
+            </div>
+          ) : config.topBar}
+        </div>
+      )}
+      {/* Storefront Header — same as localhost */}
+      <header className="sf-header" style={{ background: headerBg, color: headerText }}>
         <div className="sf-brand">
-          <img
-            src={encodeURI(config.hero.logoImage)}
-            alt={config.brandName}
-            className="sf-brand__img"
-          />
+          {!ui.hideLogo && (
+            <span className="sf-brand__ring" style={{ borderColor: theme.accent }}>
+              <img src={encodeURI(config.hero.logoImage)} alt={config.brandName} className="sf-brand__img" />
+            </span>
+          )}
           <div>
-            <strong style={{ fontSize: '1.1rem', display: 'block' }}>{config.brandName}</strong>
-            <span style={{ fontSize: '0.76rem', opacity: 0.82 }}>{config.brandTag}</span>
+            <strong style={{ fontSize: '1.1rem', display: 'block', color: darkMode ? '#F8FAFC' : (ui.brandColor || headerText) }}>
+              {ui.brandEmoji ? `${ui.brandEmoji} ` : ''}{config.brandName}
+            </strong>
+            {!ui.hideBrandTag && <span style={{ fontSize: '0.72rem', opacity: 0.75 }}>{config.brandTag}</span>}
           </div>
         </div>
 
         <nav className="sf-nav" aria-label={`${config.brandName} Navigation`}>
           {(config.navLinks || ['Home', 'Products', 'About', 'Contact']).map((label) => (
-            <button key={label} type="button" className="sf-nav-btn" onClick={() => handleNav(label)}>
+            <button
+              key={label}
+              type="button"
+              className="sf-nav-btn"
+              onClick={() => handleNav(label)}
+              style={label === 'Home' && activeTab === 'store'
+                ? { background: ui.navActiveBg, color: ui.navActiveText, borderColor: 'transparent', fontWeight: 700 }
+                : { color: navText }}
+            >
               {label}
             </button>
           ))}
           <button
             type="button"
-            className={`sf-nav-btn ${activeTab === 'cart' ? 'is-active' : ''}`}
+            className="sf-nav-btn"
             onClick={() => setActiveTab('cart')}
-            style={{ background: theme.accent, color: theme.accentText, borderColor: 'transparent' }}
+            style={{ color: navText }}
+            aria-label="Cart"
           >
-            <ShoppingCart size={15} />
+            <ShoppingCart size={16} />
             Cart ({cartCount})
           </button>
           <button
             type="button"
-            className={`sf-nav-btn ${activeTab === 'admin' ? 'is-active' : ''}`}
+            className="sf-login-btn"
+            onClick={() => { setAuthMode('login'); setActiveTab('login'); }}
+            style={{ background: ui.loginBg || theme.accent, color: ui.loginText || '#fff', borderRadius: ui.btnRadius || 10 }}
+          >
+            → Login
+          </button>
+          {ui.themeToggle && (
+            <button
+              type="button"
+              className={`sf-theme-toggle ${darkMode ? 'is-dark' : ''}`}
+              onClick={() => setDarkMode((d) => !d)}
+              aria-label="Toggle dark mode"
+              title="Toggle dark mode"
+            >
+              <span className="sf-theme-toggle__sun">☀️</span>
+              <span className="sf-theme-toggle__track"><span className="sf-theme-toggle__knob" /></span>
+              <span className="sf-theme-toggle__moon">🌙</span>
+            </button>
+          )}
+          <button
+            type="button"
+            className="sf-nav-btn sf-admin-btn"
             onClick={() => setActiveTab('admin')}
+            style={{ color: navText }}
+            title="Admin Panel"
           >
             <ShieldCheck size={15} />
-            Admin ({orders.length})
+            Admin
           </button>
         </nav>
       </header>
 
-      {/* Hero */}
+      {/* Hero — same as localhost */}
       {activeTab === 'store' && (
-        <section
-          className="sf-hero"
-          style={{ background: theme.heroGradient, color: theme.heroText }}
-        >
-          <div className="sf-hero__inner">
+        <section className="sf-hero" style={{ background: theme.heroGradient, color: theme.heroText }}>
+          <div className={`sf-hero__inner ${ui.heroLayout === 'centered' ? 'sf-hero__inner--centered' : ''}`}>
             <div>
-              <div className="sf-hero__badges">
-                {config.hero.badges.map((b) => (
-                  <span key={b} className="sf-hero__badge">
-                    {b}
-                  </span>
-                ))}
-              </div>
-              <p style={{ fontSize: '0.88rem', fontWeight: 700, opacity: 0.88, marginBottom: 6 }}>
-                {config.hero.eyebrow}
-              </p>
-              <h1 className="sf-hero__title" style={config.headingFont ? { fontFamily: config.headingFont } : undefined}>{config.hero.title}</h1>
-              <p style={{ opacity: 0.88, lineHeight: 1.65, maxWidth: 540 }}>
-                {config.hero.subtitle}
+              {ui.eyebrowVariant !== 'none' && (
+                <span
+                  className={`sf-eyebrow-pill sf-eyebrow-pill--${ui.eyebrowVariant || 'solid-pill'}`}
+                  style={ui.eyebrowVariant === 'solid-pill'
+                    ? { background: theme.accent, color: '#fff', borderColor: theme.accent }
+                    : { color: theme.accent, borderColor: theme.accent }}
+                >
+                  ● {config.hero.eyebrow}
+                </span>
+              )}
+              <h1 className="sf-hero__title" style={config.headingFont ? { fontFamily: config.headingFont } : undefined}>
+                {(ui.titleParts || [[config.hero.title]]).map(([text, kind], i) =>
+                  kind ? (
+                    <span key={i} style={{ color: theme.accent, fontStyle: kind === 'accent-italic' ? 'italic' : 'normal' }}>{text}</span>
+                  ) : (
+                    <span key={i}>{text}</span>
+                  )
+                )}
+              </h1>
+              <p className="sf-hero__subtitle">
+                {config.id === 'qwiksy' ? (
+                  <>
+                    Authentic Gujarati premixes crafted with 30+ years of tradition. From{' '}
+                    <span className="sf-hero__chip">Thepla</span> to{' '}
+                    <span className="sf-hero__chip">Dhokla &amp; Gota</span> — 100% vegetarian, zero preservatives, ready in just 10 minutes!
+                  </>
+                ) : config.hero.subtitle}
               </p>
               <div className="sf-hero__ctas">
-                <button type="button" className="btn" style={{ background: theme.accent, color: theme.accentText }} onClick={() => scrollToId('sf-products')}>
+                <button type="button" className="btn" style={{ background: theme.accent, color: theme.accentText, borderRadius: ui.btnRadius || 10, padding: '14px 28px', fontSize: '1rem' }} onClick={() => scrollToId('sf-products')}>
                   {config.hero.primaryBtn || 'Shop Now'}
                 </button>
-                <button type="button" className="btn sf-hero__secondary" onClick={() => scrollToId('sf-categories')}>
+                <button
+                  type="button"
+                  className="btn sf-hero__secondary"
+                  style={{ borderRadius: ui.btnRadius || 10, padding: '14px 28px', fontSize: '1rem' }}
+                  onClick={() => (config.hero.secondaryBtn === 'Create Account'
+                    ? (setAuthMode('signup'), setActiveTab('login'))
+                    : scrollToId('sf-categories'))}
+                >
                   {config.hero.secondaryBtn || 'Explore'}
                 </button>
               </div>
+              {ui.trustItems && (
+                <div className="sf-hero__trust">
+                  {ui.trustItems.map((item) => (
+                    <span key={item}>✓ {item}</span>
+                  ))}
+                </div>
+              )}
             </div>
             <div className="sf-hero__media">
-              <img
-                src={encodeURI(config.hero.heroImage)}
-                alt={`${config.brandName} storefront showcase`}
-                className="sf-hero__img"
-              />
+              {ui.heroImageStyle === 'collage' ? (
+                <div className="sf-hero__collage">
+                  {(ui.heroCollageImages || []).map((src, i) => (
+                    <img key={src} src={encodeURI(src)} alt={`${config.brandName} fresh bakes`} className={i === 0 ? 'is-tall' : ''} />
+                  ))}
+                </div>
+              ) : ui.heroImageStyle === 'circle' ? (
+                <div className="sf-hero__circle-wrap">
+                  <span className="sf-hero__ring" style={{ borderColor: theme.accent }} />
+                  <img src={encodeURI(config.hero.heroImage)} alt={`${config.brandName} logo`} className="sf-hero__circle" />
+                  {ui.heroBadgeTop && <span className="sf-hero__badge-top">{ui.heroBadgeTop}</span>}
+                  {ui.heroBadgeBottom && <span className="sf-hero__badge-bottom" style={{ background: theme.accent }}>{ui.heroBadgeBottom}</span>}
+                </div>
+              ) : (
+                <img
+                  src={encodeURI(config.hero.heroImage)}
+                  alt={`${config.brandName} storefront showcase`}
+                  className={`sf-hero__img ${ui.heroImageStyle === 'wide' ? 'sf-hero__img--wide' : ''}`}
+                />
+              )}
             </div>
           </div>
-          {config.hero.stats && (
+          {ui.showStats && config.hero.stats && (
             <div className="sf-stats">
               {config.hero.stats.map(([value, label]) => (
                 <div key={label} className="sf-stat">
-                  <strong>{value}</strong>
+                  <strong style={{ color: theme.accent }}>{value}</strong>
                   <span>{label}</span>
                 </div>
               ))}
@@ -424,6 +510,49 @@ export default function StorefrontDemo({ config }) {
           </>
         )}
 
+        {/* Login / Sign Up — same as localhost */}
+        {activeTab === 'login' && (
+          <div className="sf-login-wrap">
+            <div className="sf-card-panel sf-login-card">
+              <h2 style={{ fontSize: '1.35rem', marginBottom: 6 }}>
+                {authMode === 'signup' ? `Create your ${config.brandName} account` : `Welcome to ${config.brandName}`}
+              </h2>
+              <p style={{ color: '#64748b', fontSize: '0.9rem', marginBottom: 18 }}>
+                {authMode === 'signup' ? 'Sign up to continue to your account' : 'Sign in to continue to your account'}
+              </p>
+              <div className="sf-login-tabs">
+                <button type="button" className={authMode !== 'admin' ? 'is-active' : ''} onClick={() => setAuthMode('login')} style={authMode !== 'admin' ? { background: theme.accent, color: theme.accentText } : undefined}>Customer Login</button>
+                <button type="button" className={authMode === 'admin' ? 'is-active' : ''} onClick={() => setAuthMode('admin')} style={authMode === 'admin' ? { background: theme.accent, color: theme.accentText } : undefined}>Admin Login</button>
+              </div>
+              <form
+                onSubmit={(e) => { e.preventDefault(); setActiveTab(authMode === 'admin' ? 'admin' : 'store'); }}
+                style={{ display: 'flex', flexDirection: 'column', gap: 12, marginTop: 18 }}
+              >
+                <label className="sf-login-label">
+                  {authMode === 'admin' ? 'Admin Username' : 'Email Address'}
+                  <input type={authMode === 'admin' ? 'text' : 'email'} placeholder={authMode === 'admin' ? 'Admin username' : 'you@example.com'} required />
+                </label>
+                <label className="sf-login-label">
+                  Password
+                  <input type="password" placeholder="Your password" required />
+                </label>
+                {authMode === 'login' && <span style={{ fontSize: '0.85rem', color: theme.accent, fontWeight: 600 }}>Forgot password?</span>}
+                <button type="submit" className="btn" style={{ background: theme.accent, color: theme.accentText, borderRadius: ui.btnRadius || 10, justifyContent: 'center', padding: '13px 20px' }}>
+                  {authMode === 'signup' ? 'Create Account' : authMode === 'admin' ? 'Admin Sign In' : 'Sign In'}
+                </button>
+              </form>
+              <p style={{ fontSize: '0.88rem', color: '#64748b', marginTop: 16, textAlign: 'center' }}>
+                {authMode === 'signup' ? (
+                  <>Already have an account? <button type="button" className="sf-link-btn" style={{ color: theme.accent }} onClick={() => setAuthMode('login')}>Sign In</button></>
+                ) : (
+                  <>Don't have an account? <button type="button" className="sf-link-btn" style={{ color: theme.accent }} onClick={() => setAuthMode('signup')}>Create one free</button></>
+                )}
+              </p>
+              <button type="button" className="sf-link-btn" style={{ color: '#64748b', marginTop: 10 }} onClick={() => setActiveTab('store')}>← Back to Home</button>
+            </div>
+          </div>
+        )}
+
         {/* Cart & Checkout Tab */}
         {activeTab === 'cart' && (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 24 }}>
@@ -627,7 +756,7 @@ export default function StorefrontDemo({ config }) {
       </div>
 
       {config.footer && (
-        <footer id="sf-footer" className="sf-footer" style={{ background: theme.headerBg, color: theme.headerText }}>
+        <footer id="sf-footer" className="sf-footer" style={{ background: ui.topBarBg || theme.headerBg, color: '#F8FAFC' }}>
           <strong>{config.brandName}</strong>
           <p>{config.footer.tagline}</p>
           <nav className="sf-footer__links" aria-label="Footer">
