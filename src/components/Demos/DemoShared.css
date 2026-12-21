@@ -552,3 +552,14 @@
   .sf-hero__collage img.is-tall { height: 236px; }
   .sf-hero__trust { justify-content: center; gap: 14px; }
 }
+
+/* Header fit + FreshCart light hero */
+.sf-hero__inner--centered .sf-hero__secondary { background: #ffffff; }
+@media (max-width: 1150px) {
+  .sf-admin-btn { display: none; }
+  .sf-nav-btn { padding: 7px 9px; font-size: 13px; }
+  .sf-header { padding: 10px 16px; }
+}
+@media (max-width: 900px) {
+  .sf-brand span { display: none; }
+}

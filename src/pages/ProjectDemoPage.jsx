@@ -24,7 +24,7 @@ export default function ProjectDemoPage() {
 
   const renderWebsite = () => {
     if (wampConfig) {
-      return <StorefrontDemo config={wampConfig} />;
+      return <StorefrontDemo key={project.id} config={wampConfig} />;
     }
     if (project.id === 'careersync') {
       return <CareerSyncDemo />;

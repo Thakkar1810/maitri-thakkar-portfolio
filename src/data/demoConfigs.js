@@ -451,7 +451,7 @@ export const wampDemoConfigs = {
     topBar: "",
     navLinks: ["Home", "About", "Contact"],
     fontFamily: "Arial, sans-serif",
-    ui: {"topBarBg": "#2B160A", "topBarText": "#EADFCF", "headerBg": "#2B160A", "headerText": "#EADFCF", "brandColor": "#FFFFFF", "brandEmoji": "🍞", "hideLogo": true, "hideBrandTag": true, "navText": "#EADFCF", "navActiveBg": "transparent", "navActiveText": "#E8A33D", "loginBg": "#E8A33D", "loginText": "#2B160A", "eyebrowVariant": "kicker", "btnRadius": 26, "showStats": false, "heroImageStyle": "collage", "heroCollageImages": ["./demos/baklend/cake.jpg", "./demos/baklend/bread.jpg", "./demos/baklend/biscuit.jpg"], "titleParts": [["Fresh Bakes, "], ["Better Days", "accent-italic"]]},
+    ui: {"topBarBg": "#2B160A", "topBarText": "#EADFCF", "headerBg": "#2B160A", "headerText": "#EADFCF", "brandColor": "#FFFFFF", "brandEmoji": "🍞", "hideLogo": true, "hideBrandTag": true, "navText": "#EADFCF", "navActiveBg": "transparent", "navActiveText": "#E8A33D", "loginBg": "#E8A33D", "loginText": "#2B160A", "eyebrowVariant": "kicker", "btnRadius": 26, "showStats": false, "heroImageStyle": "collage", "heroCollageImages": ["./demos/baklend/cake.jpg", "./demos/baklend/bread.jpg", "./demos/baklend/bun.jpg"], "titleParts": [["Fresh Bakes, "], ["Better Days", "accent-italic"]]},
     headingFont: "Georgia, 'Times New Roman', serif",
     theme: {
       headerBg: '#2B160A',
@@ -614,8 +614,8 @@ export const wampDemoConfigs = {
       accentText: '#FFFFFF',
       pageBg: '#E3F2FD',
       surfaceBg: '#FFFFFF',
-      heroGradient: 'linear-gradient(135deg, #01579B 0%, #0288D1 60%, #26A69A 100%)',
-      heroText: '#FFFFFF',
+      heroGradient: 'linear-gradient(180deg, #E3F2FD 0%, #BBDEFB 100%)',
+      heroText: '#0277BD',
       mutedText: '#475569'
     },
     hero: {
