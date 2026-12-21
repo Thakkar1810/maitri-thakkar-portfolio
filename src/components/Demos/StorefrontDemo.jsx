@@ -21,6 +21,9 @@ export default function StorefrontDemo({ config }) {
   const [latestInvoice, setLatestInvoice] = useState(null);
   const [darkMode, setDarkMode] = useState(false);
   const [authMode, setAuthMode] = useState('login');
+  const [openRecipe, setOpenRecipe] = useState(null);
+  const [contactSent, setContactSent] = useState(false);
+  const [reviewSent, setReviewSent] = useState(false);
   const [checkoutForm, setCheckoutForm] = useState({
     fullName: 'Aarav Patel',
     city: 'Anand, Gujarat',
@@ -105,13 +108,118 @@ export default function StorefrontDemo({ config }) {
     });
   };
 
-  const handleNav = (label) => {
-    if (label === 'Home') { setActiveTab('store'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-    else if (label === 'Products') scrollToId('sf-products');
-    else if (label === 'Reviews') scrollToId('sf-reviews');
-    else if (label === 'Contact') scrollToId('sf-footer');
-    else scrollToId('sf-features');
+  const goPage = (page) => {
+    setActiveTab(page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const handleNav = (label) => {
+    const pages = { Home: 'store', Products: 'products', Recipes: 'recipes', Reviews: 'reviews', About: 'about', Contact: 'contact' };
+    goPage(pages[label] || 'store');
+  };
+
+  const pageHero = (eyebrow, title, subtitle) => (
+    <section className="sf-page-hero" style={{ background: theme.heroGradient, color: theme.heroText }}>
+      {eyebrow && <span className="sf-eyebrow-pill sf-eyebrow-pill--outline-pill" style={{ color: theme.accent, borderColor: theme.accent }}>● {eyebrow}</span>}
+      <h1>{title}</h1>
+      {subtitle && <p>{subtitle}</p>}
+    </section>
+  );
+
+  const categoryFilters = (
+            <div className="sf-filters">
+              <div className="sf-cats">
+                {config.categories.map((cat) => {
+                  const active = selectedCategory === cat;
+                  return (
+                    <button
+                      key={cat}
+                      type="button"
+                      className="sf-cat-btn"
+                      style={
+                        active
+                          ? { background: theme.accent, color: theme.accentText, borderColor: theme.accent }
+                          : undefined
+                      }
+                      onClick={() => setSelectedCategory(cat)}
+                    >
+                      {cat}
+                    </button>
+                  );
+                })}
+              </div>
+              <span style={{ fontSize: '0.86rem', color: theme.mutedText, fontWeight: 600 }}>
+                Showing {filteredProducts.length} item{filteredProducts.length === 1 ? '' : 's'}
+                {wishlist.length > 0 ? ` • ${wishlist.length} Wishlisted` : ''}
+              </span>
+            </div>
+  );
+
+  const productGrid = (
+            <div className="sf-products-grid">
+              {filteredProducts.map((product) => {
+                const liked = wishlist.includes(product.id);
+                const comingSoon = product.status === 'Coming Soon';
+                return (
+                  <article key={product.id} className="sf-product-card">
+                    <div className="sf-product-card__media">
+                      <img
+                        src={encodeURI(product.image)}
+                        alt={product.name}
+                        className="sf-product-card__img"
+                        loading="lazy"
+                      />
+                      <span className="sf-product-card__badge">{product.badge}</span>
+                      <button
+                        type="button"
+                        className={`sf-wish-btn ${liked ? 'is-liked' : ''}`}
+                        onClick={() => toggleWishlist(product.id)}
+                        aria-label={`Toggle wishlist for ${product.name}`}
+                      >
+                        <Heart size={16} fill={liked ? '#ef4444' : 'none'} />
+                      </button>
+                    </div>
+
+                    <div className="sf-product-card__body">
+                      <span style={{ fontSize: '0.74rem', fontWeight: 700, color: theme.mutedText, textTransform: 'uppercase' }}>
+                        {product.category}
+                      </span>
+                      <h3 style={{ fontSize: '1.05rem', color: '#0f172a' }}>{product.name}</h3>
+                      <p style={{ fontSize: '0.84rem', color: '#475569', lineHeight: 1.5 }}>
+                        {product.description}
+                      </p>
+
+                      <div className="sf-product-card__price-row">
+                        <strong style={{ fontSize: '1.12rem', color: '#0f172a' }}>
+                          ₹{product.price}
+                        </strong>
+                        {comingSoon ? (
+                          <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#d97706' }}>
+                            Coming Soon
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            className="btn"
+                            style={{
+                              padding: '7px 13px',
+                              fontSize: '0.8rem',
+                              background: theme.accent,
+                              color: theme.accentText
+                            }}
+                            onClick={() => addToCart(product)}
+                          >
+                            <ShoppingCart size={14} />
+                            Add to Cart
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+  );
 
   return (
     <div className="sf-wrap" style={{ background: theme.pageBg, fontFamily: config.fontFamily }}>
@@ -148,7 +256,7 @@ export default function StorefrontDemo({ config }) {
               type="button"
               className="sf-nav-btn"
               onClick={() => handleNav(label)}
-              style={label === 'Home' && activeTab === 'store'
+              style={(label === 'Home' ? activeTab === 'store' : activeTab === label.toLowerCase())
                 ? { background: ui.navActiveBg, color: ui.navActiveText, borderColor: 'transparent', fontWeight: 700 }
                 : { color: navText }}
             >
@@ -233,16 +341,19 @@ export default function StorefrontDemo({ config }) {
                 ) : config.hero.subtitle}
               </p>
               <div className="sf-hero__ctas">
-                <button type="button" className="btn" style={{ background: theme.accent, color: theme.accentText, borderRadius: ui.btnRadius || 10, padding: '14px 28px', fontSize: '1rem' }} onClick={() => scrollToId('sf-products')}>
+                <button type="button" className="btn" style={{ background: theme.accent, color: theme.accentText, borderRadius: ui.btnRadius || 10, padding: '14px 28px', fontSize: '1rem' }} onClick={() => goPage('products')}>
                   {config.hero.primaryBtn || 'Shop Now'}
                 </button>
                 <button
                   type="button"
                   className="btn sf-hero__secondary"
                   style={{ borderRadius: ui.btnRadius || 10, padding: '14px 28px', fontSize: '1rem' }}
-                  onClick={() => (config.hero.secondaryBtn === 'Create Account'
-                    ? (setAuthMode('signup'), setActiveTab('login'))
-                    : scrollToId('sf-categories'))}
+                  onClick={() => {
+                    if (config.hero.secondaryBtn === 'Create Account') { setAuthMode('signup'); goPage('login'); }
+                    else if (config.hero.secondaryBtn === 'Explore Recipes') goPage('recipes');
+                    else if (config.hero.secondaryBtn === 'Our Story') goPage('about');
+                    else goPage('products');
+                  }}
                 >
                   {config.hero.secondaryBtn || 'Explore'}
                 </button>
@@ -357,7 +468,7 @@ export default function StorefrontDemo({ config }) {
                       key={cat.name}
                       type="button"
                       className="sf-cat-card"
-                      onClick={() => { setSelectedCategory(cat.filter || cat.name); scrollToId('sf-products'); }}
+                      onClick={() => { setSelectedCategory(cat.filter || cat.name); goPage('products'); }}
                     >
                       <span className="sf-cat-card__icon">{cat.icon}</span>
                       <strong>{cat.name}</strong>
@@ -376,96 +487,8 @@ export default function StorefrontDemo({ config }) {
               </div>
             </section>
 
-            <div className="sf-filters">
-              <div className="sf-cats">
-                {config.categories.map((cat) => {
-                  const active = selectedCategory === cat;
-                  return (
-                    <button
-                      key={cat}
-                      type="button"
-                      className="sf-cat-btn"
-                      style={
-                        active
-                          ? { background: theme.headerBg, color: '#ffffff', borderColor: theme.headerBg }
-                          : undefined
-                      }
-                      onClick={() => setSelectedCategory(cat)}
-                    >
-                      {cat}
-                    </button>
-                  );
-                })}
-              </div>
-              <span style={{ fontSize: '0.86rem', color: theme.mutedText, fontWeight: 600 }}>
-                Showing {filteredProducts.length} item{filteredProducts.length === 1 ? '' : 's'}
-                {wishlist.length > 0 ? ` • ${wishlist.length} Wishlisted` : ''}
-              </span>
-            </div>
-
-            <div className="sf-products-grid">
-              {filteredProducts.map((product) => {
-                const liked = wishlist.includes(product.id);
-                const comingSoon = product.status === 'Coming Soon';
-                return (
-                  <article key={product.id} className="sf-product-card">
-                    <div className="sf-product-card__media">
-                      <img
-                        src={encodeURI(product.image)}
-                        alt={product.name}
-                        className="sf-product-card__img"
-                        loading="lazy"
-                      />
-                      <span className="sf-product-card__badge">{product.badge}</span>
-                      <button
-                        type="button"
-                        className={`sf-wish-btn ${liked ? 'is-liked' : ''}`}
-                        onClick={() => toggleWishlist(product.id)}
-                        aria-label={`Toggle wishlist for ${product.name}`}
-                      >
-                        <Heart size={16} fill={liked ? '#ef4444' : 'none'} />
-                      </button>
-                    </div>
-
-                    <div className="sf-product-card__body">
-                      <span style={{ fontSize: '0.74rem', fontWeight: 700, color: theme.mutedText, textTransform: 'uppercase' }}>
-                        {product.category}
-                      </span>
-                      <h3 style={{ fontSize: '1.05rem', color: '#0f172a' }}>{product.name}</h3>
-                      <p style={{ fontSize: '0.84rem', color: '#475569', lineHeight: 1.5 }}>
-                        {product.description}
-                      </p>
-
-                      <div className="sf-product-card__price-row">
-                        <strong style={{ fontSize: '1.12rem', color: '#0f172a' }}>
-                          ₹{product.price}
-                        </strong>
-                        {comingSoon ? (
-                          <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#d97706' }}>
-                            Coming Soon
-                          </span>
-                        ) : (
-                          <button
-                            type="button"
-                            className="btn"
-                            style={{
-                              padding: '7px 13px',
-                              fontSize: '0.8rem',
-                              background: theme.accent,
-                              color: theme.accentText
-                            }}
-                            onClick={() => addToCart(product)}
-                          >
-                            <ShoppingCart size={14} />
-                            Add to Cart
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
+            {categoryFilters}
+            {productGrid}
 
             {config.reviews?.length > 0 && (
               <div id="sf-reviews" style={{ marginTop: 40 }}>
@@ -507,6 +530,148 @@ export default function StorefrontDemo({ config }) {
                 </div>
               </section>
             )}
+          </>
+        )}
+
+        {/* Products Page */}
+        {activeTab === 'products' && (
+          <>
+            {pageHero(config.productsSection?.eyebrow, config.productsSection?.title, config.productsSection?.subtitle)}
+            <div style={{ marginTop: 28 }}>{categoryFilters}{productGrid}</div>
+          </>
+        )}
+
+        {/* Recipes Page */}
+        {activeTab === 'recipes' && config.pages?.recipes && (
+          <>
+            {pageHero('Kitchen Ideas', 'Explore Qwiksy Recipe Twists', 'Turn every Qwiksy premix packet into something extraordinary — 100% vegetarian, zero preservatives.')}
+            <div className="sf-feature-grid" style={{ marginTop: 28 }}>
+              {config.pages.recipes.map((rec) => (
+                <article key={rec.name} className="sf-feature-card">
+                  <span style={{ fontSize: '0.74rem', fontWeight: 800, color: theme.accent, textTransform: 'uppercase' }}>{rec.product}</span>
+                  <h3 style={{ marginTop: 6 }}>{rec.name}</h3>
+                  <p style={{ marginBottom: 10 }}>{rec.desc}</p>
+                  <p style={{ fontSize: '0.82rem', fontWeight: 700, color: '#334155', marginBottom: 12 }}>
+                    ⏱️ {rec.time} &nbsp;•&nbsp; 👥 {rec.serves} &nbsp;•&nbsp; {rec.level}
+                  </p>
+                  <button type="button" className="btn" style={{ background: theme.accent, color: theme.accentText, borderRadius: ui.btnRadius || 10 }} onClick={() => setOpenRecipe(openRecipe === rec.name ? null : rec.name)}>
+                    {openRecipe === rec.name ? 'Hide Recipe' : 'View Recipe'}
+                  </button>
+                  {openRecipe === rec.name && (
+                    <div style={{ marginTop: 14 }}>
+                      <strong style={{ fontSize: '0.88rem' }}>Ingredients</strong>
+                      <p style={{ margin: '6px 0 12px' }}>{rec.ingredients.join(' • ')}</p>
+                      <strong style={{ fontSize: '0.88rem' }}>Steps</strong>
+                      <ol style={{ margin: '6px 0 0 18px', fontSize: '0.88rem', color: '#475569', lineHeight: 1.65 }}>
+                        {rec.steps.map((s) => <li key={s}>{s}</li>)}
+                      </ol>
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+          </>
+        )}
+
+        {/* Reviews Page */}
+        {activeTab === 'reviews' && (
+          <>
+            {pageHero('Customer Reviews', `What customers say about ${config.brandName}`, 'Real stories from real customers.')}
+            <div className="sf-products-grid" style={{ marginTop: 28 }}>
+              {(config.reviews || []).map((rev, i) => (
+                <div key={i} className="sf-card-panel">
+                  <div style={{ display: 'flex', gap: 3, marginBottom: 8 }}>
+                    {Array.from({ length: rev.rating }).map((_, idx) => (
+                      <Star key={idx} size={15} color="#f59e0b" fill="#f59e0b" />
+                    ))}
+                  </div>
+                  <p style={{ fontSize: '0.9rem', color: '#334155', marginBottom: 10 }}>“{rev.text}”</p>
+                  <strong style={{ fontSize: '0.86rem' }}>{rev.author}</strong>{' '}
+                  <span style={{ fontSize: '0.78rem', color: '#64748b' }}>• {rev.product} • Verified Purchase</span>
+                </div>
+              ))}
+            </div>
+            <div className="sf-card-panel" style={{ marginTop: 28, maxWidth: 640 }}>
+              <h3 style={{ marginBottom: 6 }}>Share Your Experience</h3>
+              <p style={{ color: '#64748b', fontSize: '0.9rem', marginBottom: 16 }}>Tried a {config.brandName} product? Tell us what you loved!</p>
+              {reviewSent ? (
+                <p style={{ color: '#15803d', fontWeight: 700 }}>✅ Thank you! Your review has been submitted.</p>
+              ) : (
+                <form onSubmit={(e) => { e.preventDefault(); setReviewSent(true); }} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  <label className="sf-login-label">Your Name *<input type="text" required placeholder="Your name" /></label>
+                  <label className="sf-login-label">Your Rating *
+                    <select required style={{ padding: '11px 12px', borderRadius: 10, border: '1px solid #cbd5e1', font: 'inherit' }}>
+                      <option>⭐⭐⭐⭐⭐ Excellent</option><option>⭐⭐⭐⭐ Very Good</option><option>⭐⭐⭐ Good</option><option>⭐⭐ Average</option><option>⭐ Poor</option>
+                    </select>
+                  </label>
+                  <label className="sf-login-label">Your Review *<textarea required rows={4} placeholder="Write your review" style={{ padding: '11px 12px', borderRadius: 10, border: '1px solid #cbd5e1', font: 'inherit' }} /></label>
+                  <button type="submit" className="btn" style={{ background: theme.accent, color: theme.accentText, borderRadius: ui.btnRadius || 10, justifyContent: 'center', padding: '13px 20px' }}>Submit Review</button>
+                </form>
+              )}
+            </div>
+          </>
+        )}
+
+        {/* About Page */}
+        {activeTab === 'about' && config.pages?.about && (
+          <>
+            {pageHero(config.pages.about.eyebrow, config.pages.about.title, config.pages.about.subtitle)}
+            <div style={{ maxWidth: 820, margin: '28px auto 0' }}>
+              {config.pages.about.paragraphs.map((para) => (
+                <p key={para.slice(0, 40)} style={{ color: '#334155', lineHeight: 1.8, fontSize: '1rem', marginBottom: 16 }}>{para}</p>
+              ))}
+            </div>
+            <div className="sf-feature-grid" style={{ marginTop: 24 }}>
+              {config.pages.about.cards.map((card) => (
+                <article key={card.title} className="sf-feature-card">
+                  <span className="sf-feature-card__icon">{card.icon}</span>
+                  <h3>{card.title}</h3>
+                  <p>{card.desc}</p>
+                </article>
+              ))}
+            </div>
+            {config.pages.about.timeline && (
+              <div style={{ maxWidth: 820, margin: '36px auto 0' }}>
+                <h2 style={{ textAlign: 'center', marginBottom: 20 }}>Our Journey Timeline</h2>
+                {config.pages.about.timeline.map(([year, title, desc]) => (
+                  <div key={year} className="sf-card-panel" style={{ display: 'flex', gap: 18, marginBottom: 14, alignItems: 'flex-start' }}>
+                    <strong style={{ color: theme.accent, fontSize: '1.25rem', minWidth: 64 }}>{year}</strong>
+                    <div><strong>{title}</strong><p style={{ color: '#64748b', fontSize: '0.9rem', lineHeight: 1.6, marginTop: 4 }}>{desc}</p></div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </>
+        )}
+
+        {/* Contact Page */}
+        {activeTab === 'contact' && config.pages?.contact && (
+          <>
+            {pageHero('Contact', config.pages.contact.title, config.pages.contact.subtitle)}
+            <div className="sf-contact-grid">
+              <div className="sf-card-panel">
+                <h3 style={{ marginBottom: 16 }}>Contact Information</h3>
+                <p className="sf-contact-line">📍 <span><strong>Address</strong><br />{config.pages.contact.address}</span></p>
+                <p className="sf-contact-line">📞 <span><strong>Phone / WhatsApp</strong><br />{config.pages.contact.phone}</span></p>
+                <p className="sf-contact-line">✉️ <span><strong>Email</strong><br />{config.pages.contact.email}</span></p>
+                <p className="sf-contact-line">🕐 <span><strong>Working Hours</strong><br />{config.pages.contact.hours}</span></p>
+              </div>
+              <div className="sf-card-panel">
+                <h3 style={{ marginBottom: 6 }}>Send a Message</h3>
+                <p style={{ color: '#64748b', fontSize: '0.9rem', marginBottom: 16 }}>Fill in the form and we will respond within one business day.</p>
+                {contactSent ? (
+                  <p style={{ color: '#15803d', fontWeight: 700 }}>✅ Thank you! Your message has been sent. We will get back within 24 hours.</p>
+                ) : (
+                  <form onSubmit={(e) => { e.preventDefault(); setContactSent(true); }} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                    <label className="sf-login-label">Your Name<input type="text" required placeholder="Your name" /></label>
+                    <label className="sf-login-label">Email Address<input type="email" required placeholder="you@example.com" /></label>
+                    <label className="sf-login-label">Phone Number (Optional)<input type="tel" placeholder="+91" /></label>
+                    <label className="sf-login-label">Your Message<textarea required rows={4} placeholder="How can we help?" style={{ padding: '11px 12px', borderRadius: 10, border: '1px solid #cbd5e1', font: 'inherit' }} /></label>
+                    <button type="submit" className="btn" style={{ background: theme.accent, color: theme.accentText, borderRadius: ui.btnRadius || 10, justifyContent: 'center', padding: '13px 20px' }}>Send Message</button>
+                  </form>
+                )}
+              </div>
+            </div>
           </>
         )}
 
