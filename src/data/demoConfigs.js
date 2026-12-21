@@ -3,7 +3,6 @@ export const wampDemoConfigs = {
     id: 'qwiksy',
     brandName: 'Qwiksy',
     brandTag: 'Authentic Gujarati Premixes • Since 1991',
-    localWampUrl: 'http://localhost/Qwiksy/',
     theme: {
       headerBg: '#122A4D',
       headerText: '#FFFFFF',
@@ -186,7 +185,6 @@ export const wampDemoConfigs = {
     id: 'shree-ram-flour-mill',
     brandName: 'Shree Ram Flour Mill',
     brandTag: 'Pure Stone-Ground Flours • Established 1991',
-    localWampUrl: 'http://localhost/Flourmill_FINAL/',
     theme: {
       headerBg: '#4A2A1F',
       headerText: '#FFFFFF',
@@ -426,7 +424,6 @@ export const wampDemoConfigs = {
     id: 'baklend-bakery',
     brandName: 'Baklend Bakery',
     brandTag: 'Freshly Baked Breads, Cakes, Cookies & Pastries',
-    localWampUrl: 'http://localhost/baklend_bakery/',
     theme: {
       headerBg: '#2B160A',
       headerText: '#FFFFFF',
@@ -569,7 +566,6 @@ export const wampDemoConfigs = {
     id: 'freshcart-grocery',
     brandName: 'FreshCart',
     brandTag: 'Fresh Groceries Delivered to Your Doorstep',
-    localWampUrl: 'http://localhost/grocerystore/',
     theme: {
       headerBg: '#0288D1',
       headerText: '#FFFFFF',
