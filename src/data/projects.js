@@ -33,7 +33,7 @@ export const featuredProjects = [
     githubLabel: 'View GitHub Repo',
     demoPath: '/demo/qwiksy',
     shortTabLabel: 'Qwiksy',
-    liveUrl: null,
+    liveUrl: 'https://thakkar1810.github.io/qwiksy/',
     liveLabel: 'View Website',
     highlight: 'E-Commerce & Admin Platform'
   },
@@ -62,7 +62,7 @@ export const featuredProjects = [
     githubLabel: 'View GitHub Repo',
     demoPath: '/demo/shree-ram-flour-mill',
     shortTabLabel: 'Flour Mill',
-    liveUrl: null,
+    liveUrl: 'https://thakkar1810.github.io/shree-ram-flour-mill/',
     liveLabel: 'View Website',
     highlight: 'Business & Order Portal'
   },
@@ -91,7 +91,7 @@ export const featuredProjects = [
     githubLabel: 'View GitHub Repo',
     demoPath: '/demo/baklend-bakery',
     shortTabLabel: 'Baklend',
-    liveUrl: null,
+    liveUrl: 'https://thakkar1810.github.io/baklend-bakery/',
     liveLabel: 'View Website',
     highlight: 'Bakery E-Commerce Suite'
   },
@@ -120,7 +120,7 @@ export const featuredProjects = [
     githubLabel: 'View GitHub Repo',
     demoPath: '/demo/freshcart-grocery',
     shortTabLabel: 'FreshCart',
-    liveUrl: null,
+    liveUrl: 'https://thakkar1810.github.io/freshcart-grocery/',
     liveLabel: 'View Website',
     highlight: 'Grocery E-Commerce Platform'
   },

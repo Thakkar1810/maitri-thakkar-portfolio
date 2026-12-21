@@ -188,10 +188,17 @@ export default function Projects({ externalProjectId, onClearExternalProject }) 
                   )}
 
                   <div className="project-card__actions">
-                    <Link to={project.demoPath} className="btn btn--primary">
-                      <Globe size={15} />
-                      View Website
-                    </Link>
+                    {project.liveUrl ? (
+                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn--primary">
+                        <Globe size={15} />
+                        View Website
+                      </a>
+                    ) : (
+                      <Link to={project.demoPath} className="btn btn--primary">
+                        <Globe size={15} />
+                        View Website
+                      </Link>
+                    )}
 
                     <button
                       type="button"
@@ -353,10 +360,17 @@ export default function Projects({ externalProjectId, onClearExternalProject }) 
               </div>
 
               <div className="project-card__actions">
-                <Link to={selectedProject.demoPath} className="btn btn--primary">
-                  <Globe size={16} />
-                  View Website
-                </Link>
+                {selectedProject.liveUrl ? (
+                  <a href={selectedProject.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn--primary">
+                    <Globe size={16} />
+                    View Website
+                  </a>
+                ) : (
+                  <Link to={selectedProject.demoPath} className="btn btn--primary">
+                    <Globe size={16} />
+                    View Website
+                  </Link>
+                )}
 
                 {selectedProject.githubUrl && (
                   <a
