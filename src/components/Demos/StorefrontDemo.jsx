@@ -8,7 +8,6 @@ import {
   ShieldCheck,
   ShoppingCart,
   Star,
-  Store,
   Trash2
 } from 'lucide-react';
 import './DemoShared.css';
@@ -93,8 +92,24 @@ export default function StorefrontDemo({ config }) {
 
   const { theme } = config;
 
+  const scrollToId = (id) => {
+    setActiveTab('store');
+    requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
+
+  const handleNav = (label) => {
+    if (label === 'Home') { setActiveTab('store'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    else if (label === 'Products') scrollToId('sf-products');
+    else if (label === 'Reviews') scrollToId('sf-reviews');
+    else if (label === 'Contact') scrollToId('sf-footer');
+    else scrollToId('sf-features');
+  };
+
   return (
-    <div className="sf-wrap" style={{ background: theme.pageBg }}>
+    <div className="sf-wrap" style={{ background: theme.pageBg, fontFamily: config.fontFamily }}>
+      {config.topBar && <div className="sf-topbar" style={{ background: theme.headerBg, color: theme.headerText }}>{config.topBar}</div>}
       {/* Storefront Header */}
       <header
         className="sf-header"
@@ -113,14 +128,11 @@ export default function StorefrontDemo({ config }) {
         </div>
 
         <nav className="sf-nav" aria-label={`${config.brandName} Navigation`}>
-          <button
-            type="button"
-            className={`sf-nav-btn ${activeTab === 'store' ? 'is-active' : ''}`}
-            onClick={() => setActiveTab('store')}
-          >
-            <Store size={15} />
-            Storefront
-          </button>
+          {(config.navLinks || ['Home', 'Products', 'About', 'Contact']).map((label) => (
+            <button key={label} type="button" className="sf-nav-btn" onClick={() => handleNav(label)}>
+              {label}
+            </button>
+          ))}
           <button
             type="button"
             className={`sf-nav-btn ${activeTab === 'cart' ? 'is-active' : ''}`}
@@ -136,7 +148,7 @@ export default function StorefrontDemo({ config }) {
             onClick={() => setActiveTab('admin')}
           >
             <ShieldCheck size={15} />
-            Admin Panel ({orders.length})
+            Admin ({orders.length})
           </button>
         </nav>
       </header>
@@ -159,12 +171,20 @@ export default function StorefrontDemo({ config }) {
               <p style={{ fontSize: '0.88rem', fontWeight: 700, opacity: 0.88, marginBottom: 6 }}>
                 {config.hero.eyebrow}
               </p>
-              <h1 className="sf-hero__title">{config.hero.title}</h1>
+              <h1 className="sf-hero__title" style={config.headingFont ? { fontFamily: config.headingFont } : undefined}>{config.hero.title}</h1>
               <p style={{ opacity: 0.88, lineHeight: 1.65, maxWidth: 540 }}>
                 {config.hero.subtitle}
               </p>
+              <div className="sf-hero__ctas">
+                <button type="button" className="btn" style={{ background: theme.accent, color: theme.accentText }} onClick={() => scrollToId('sf-products')}>
+                  {config.hero.primaryBtn || 'Shop Now'}
+                </button>
+                <button type="button" className="btn sf-hero__secondary" onClick={() => scrollToId('sf-categories')}>
+                  {config.hero.secondaryBtn || 'Explore'}
+                </button>
+              </div>
             </div>
-            <div>
+            <div className="sf-hero__media">
               <img
                 src={encodeURI(config.hero.heroImage)}
                 alt={`${config.brandName} storefront showcase`}
@@ -172,6 +192,16 @@ export default function StorefrontDemo({ config }) {
               />
             </div>
           </div>
+          {config.hero.stats && (
+            <div className="sf-stats">
+              {config.hero.stats.map(([value, label]) => (
+                <div key={label} className="sf-stat">
+                  <strong>{value}</strong>
+                  <span>{label}</span>
+                </div>
+              ))}
+            </div>
+          )}
         </section>
       )}
 
@@ -227,6 +257,38 @@ export default function StorefrontDemo({ config }) {
                 </div>
               </div>
             )}
+
+            {config.categoryCards && (
+              <section id="sf-categories" className="sf-section">
+                <div className="sf-section__head">
+                  <span className="sf-eyebrow" style={{ color: theme.accent }}>{config.categorySection?.eyebrow}</span>
+                  <h2>{config.categorySection?.title}</h2>
+                  {config.categorySection?.subtitle && <p>{config.categorySection.subtitle}</p>}
+                </div>
+                <div className="sf-cat-grid">
+                  {config.categoryCards.map((cat) => (
+                    <button
+                      key={cat.name}
+                      type="button"
+                      className="sf-cat-card"
+                      onClick={() => { setSelectedCategory(cat.filter || cat.name); scrollToId('sf-products'); }}
+                    >
+                      <span className="sf-cat-card__icon">{cat.icon}</span>
+                      <strong>{cat.name}</strong>
+                      <span>{cat.desc}</span>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            <section id="sf-products" className="sf-section">
+              <div className="sf-section__head">
+                <span className="sf-eyebrow" style={{ color: theme.accent }}>{config.productsSection?.eyebrow}</span>
+                <h2>{config.productsSection?.title}</h2>
+                {config.productsSection?.subtitle && <p>{config.productsSection.subtitle}</p>}
+              </div>
+            </section>
 
             <div className="sf-filters">
               <div className="sf-cats">
@@ -320,7 +382,7 @@ export default function StorefrontDemo({ config }) {
             </div>
 
             {config.reviews?.length > 0 && (
-              <div style={{ marginTop: 40 }}>
+              <div id="sf-reviews" style={{ marginTop: 40 }}>
                 <h3 style={{ fontSize: '1.25rem', marginBottom: 16 }}>Customer Reviews</h3>
                 <div className="sf-products-grid">
                   {config.reviews.map((rev, i) => (
@@ -339,6 +401,25 @@ export default function StorefrontDemo({ config }) {
                   ))}
                 </div>
               </div>
+            )}
+
+            {config.features && (
+              <section id="sf-features" className="sf-section" style={{ marginTop: 48 }}>
+                <div className="sf-section__head">
+                  <span className="sf-eyebrow" style={{ color: theme.accent }}>{config.featuresSection?.eyebrow}</span>
+                  <h2>{config.featuresSection?.title}</h2>
+                  {config.featuresSection?.subtitle && <p>{config.featuresSection.subtitle}</p>}
+                </div>
+                <div className="sf-feature-grid">
+                  {config.features.map((f) => (
+                    <article key={f.title} className="sf-feature-card">
+                      <span className="sf-feature-card__icon">{f.icon}</span>
+                      <h3>{f.title}</h3>
+                      <p>{f.desc}</p>
+                    </article>
+                  ))}
+                </div>
+              </section>
             )}
           </>
         )}
@@ -544,6 +625,20 @@ export default function StorefrontDemo({ config }) {
           </div>
         )}
       </div>
+
+      {config.footer && (
+        <footer id="sf-footer" className="sf-footer" style={{ background: theme.headerBg, color: theme.headerText }}>
+          <strong>{config.brandName}</strong>
+          <p>{config.footer.tagline}</p>
+          <nav className="sf-footer__links" aria-label="Footer">
+            {(config.navLinks || []).map((label) => (
+              <button key={label} type="button" onClick={() => handleNav(label)}>{label}</button>
+            ))}
+          </nav>
+          <p>{config.footer.contact}</p>
+          <p className="sf-footer__copy">{config.footer.copyright}</p>
+        </footer>
+      )}
     </div>
   );
 }

@@ -49,12 +49,12 @@ export default function ProjectDemoPage() {
             Live Website View
           </span>
 
-          <strong style={{ fontSize: '0.95rem' }}>{project.title}</strong>
+          <strong className="demo-topbar__title" style={{ fontSize: '0.95rem' }}>{project.title}</strong>
         </div>
 
         <div className="demo-topbar__right">
           {/* Quick 1-click website switcher across all projects */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+          <div className="demo-switcher" style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
             {featuredProjects.map((item) => (
               <Link
                 key={item.id}
