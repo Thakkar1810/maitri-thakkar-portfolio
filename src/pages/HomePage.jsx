@@ -13,6 +13,7 @@ import { checkAssetExists, scrollToSection } from '../utils/scrollUtils';
 
 const About = lazy(() => import('../components/About/About'));
 const Skills = lazy(() => import('../components/Skills/Skills'));
+const WhatIBuild = lazy(() => import('../components/WhatIBuild/WhatIBuild'));
 const Projects = lazy(() => import('../components/Projects/Projects'));
 const Experience = lazy(() => import('../components/Experience/Experience'));
 const Certifications = lazy(() => import('../components/Certifications/Certifications'));
@@ -110,6 +111,7 @@ export default function HomePage() {
         <Suspense fallback={<div style={{ minHeight: 160 }} />}>
           <About />
           <Skills />
+          <WhatIBuild />
           <Projects
             externalProjectId={selectedProjectId}
             onClearExternalProject={() => setSelectedProjectId(null)}

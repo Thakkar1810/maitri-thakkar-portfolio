@@ -34,7 +34,7 @@ export default function Skills() {
         <div className="section-header">
           <span className="section-eyebrow">Skills &amp; Technologies</span>
           <h2 className="section-title">
-            Technical Toolkit &amp; <span className="gradient-text">Core Capabilities</span>
+            Skills &amp; <span className="gradient-text">Technologies</span>
           </h2>
           <p className="section-subtitle">
             Technologies across full-stack web development, databases, computer science foundations,
@@ -84,27 +84,16 @@ export default function Skills() {
                     <h3 className="skill-cat__title">{category.title}</h3>
                     <p className="skill-cat__desc">{category.description}</p>
                   </div>
+                  <span className="skill-cat__count">{category.skills.length} tools</span>
                 </div>
 
-                <div className="skill-list">
+                <div className="skill-chips">
                   {category.skills.map((skill) => (
-                    <div key={skill.name} className="skill-item">
-                      <div className="skill-item__top">
-                        <span className="skill-item__name">{skill.name}</span>
-                        <div className="skill-item__meta">
-                          <span className="skill-item__tag">{skill.tag}</span>
-                          <span className={`skill-item__badge ${getLevelClass(skill.level)}`}>
-                            {skill.level}
-                          </span>
-                        </div>
-                      </div>
-                      <div className="skill-item__track" aria-hidden="true">
-                        <div
-                          className="skill-item__fill"
-                          style={{ width: isVisible ? `${skill.barScale}%` : '0%' }}
-                        />
-                      </div>
-                    </div>
+                    <span key={skill.name} className="skill-chip">
+                      <span className="skill-chip__abbr">{skill.name.replace(/[^A-Za-z]/g,'').slice(0,2).toUpperCase()}</span>
+                      {skill.name}
+                      <span className="skill-chip__pct">{skill.barScale}%</span>
+                    </span>
                   ))}
                 </div>
               </article>

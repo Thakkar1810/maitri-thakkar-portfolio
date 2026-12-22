@@ -50,11 +50,16 @@ function AnimatedCounter({ target, suffix, active }) {
 }
 
 export default function Statistics() {
-  const [ref, isVisible] = useScrollReveal({ threshold: 0.2 });
+  const [ref, isVisible] = useScrollReveal();
 
   return (
     <section id="statistics" className="stats-section" aria-label="Portfolio Highlights">
       <div className={`container reveal ${isVisible ? 'is-visible' : ''}`} ref={ref}>
+        <div className="section-header">
+          <span className="section-eyebrow">Snapshot</span>
+          <h2 className="section-title">By the <span className="gradient-text">numbers</span></h2>
+          <p className="section-subtitle">Projects, certifications, coursework, and learning so far.</p>
+        </div>
         <div className="stats-grid">
           {statisticsConfig.map((stat) => {
             const Icon = STAT_ICONS[stat.icon] || Layers;
@@ -69,6 +74,12 @@ export default function Statistics() {
               </article>
             );
           })}
+          <article className="glass-card stat-card">
+            <div className="stat-card__icon" aria-hidden="true"><GraduationCap size={20} /></div>
+            <span className="stat-card__value">8.50</span>
+            <h3 className="stat-card__label">Degree CGPA</h3>
+            <p className="stat-card__detail">TY BCA, CVM University</p>
+          </article>
         </div>
       </div>
     </section>
