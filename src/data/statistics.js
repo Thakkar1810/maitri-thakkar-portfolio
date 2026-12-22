@@ -12,7 +12,7 @@ export const statisticsConfig = [
     value: featuredProjects.length,
     suffix: '',
     icon: 'FolderGit2',
-    detail: 'Qwiksy, Shree Ram Flour Mill, Baklend Bakery, FreshCart, CareerSync & Smart Attendance'
+    detail: 'RentLoop, Qwiksy, Shree Ram Flour Mill, Baklend Bakery, FreshCart, CareerSync & Smart Attendance'
   },
   {
     id: 'certifications',

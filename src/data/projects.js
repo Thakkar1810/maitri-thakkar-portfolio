@@ -1,3 +1,4 @@
+import rentloopImg from '../assets/projects/rentloop.svg';
 import qwiksyImg from '../assets/projects/qwiksy.svg';
 import shreeRamImg from '../assets/projects/shree-ram-flour-mill.svg';
 import baklendImg from '../assets/projects/baklend-bakery.svg';
@@ -6,6 +7,37 @@ import careersyncImg from '../assets/projects/careersync.svg';
 import smartAttendanceImg from '../assets/projects/smart-attendance.svg';
 
 export const featuredProjects = [
+  {
+    id: 'rentloop',
+    title: 'RentLoop – Smart Rental Marketplace',
+    category: 'Academic',
+    status: 'Completed',
+    image: rentloopImg,
+    imageAlt: 'RentLoop Smart Rental Marketplace web application preview',
+    shortDescription:
+      'A professional rental marketplace to rent electronics, furniture, vehicles, appliances and more by the day, with verified owners and refundable deposits.',
+    fullDescription:
+      'RentLoop is a complete smart rental marketplace built as a college project. Users can search and filter items by category and city, book by date with a clear bill, save favourites, list their own items to earn money, and use the unique Smart Match feature to get the best rental recommendation within budget. It includes sign up, login, forgot password, an admin dashboard, order history and dark/light mode.',
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'LocalStorage', 'GitHub Pages'],
+    architecture: 'Responsive single-page marketplace with client-side authentication, role-based admin dashboard, Smart Match recommendation logic and browser-persisted bookings.',
+    features: [
+      'Smart Match recommendation by purpose, budget and days',
+      'Sign up, login and forgot password flow',
+      'Admin login and dashboard for items, users and bookings',
+      'Dark mode and light mode with saved preference',
+      'Search, category and city filters with price sorting',
+      'Date booking with rent, delivery and deposit bill',
+      'Wishlist, My Bookings cart and order history',
+      'List Your Item with earnings calculator'
+    ],
+    githubUrl: 'https://github.com/Thakkar1810/rentloop',
+    githubLabel: 'View GitHub Repo',
+    demoPath: '/demo/rentloop',
+    shortTabLabel: 'RentLoop',
+    liveUrl: 'https://thakkar1810.github.io/rentloop/',
+    liveLabel: 'View Website',
+    highlight: 'Smart Rental Marketplace'
+  },
   {
     id: 'qwiksy',
     title: 'QWIKSY – Premix Flour Management',
