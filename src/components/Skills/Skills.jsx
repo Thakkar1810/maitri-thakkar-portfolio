@@ -19,6 +19,24 @@ function getLevelClass(level) {
   return 'skill-item__badge--learning';
 }
 
+const SKILL_ICONS = {
+  HTML5: 'html5/html5-original',
+  CSS3: 'css3/css3-original',
+  JavaScript: 'javascript/javascript-original',
+  ReactJS: 'react/react-original',
+  Bootstrap: 'bootstrap/bootstrap-original',
+  PHP: 'php/php-original',
+  Java: 'java/java-original',
+  'Node.js': 'nodejs/nodejs-original',
+  MySQL: 'mysql/mysql-original',
+  SQL: 'azuresqldatabase/azuresqldatabase-original',
+  'VS Code': 'vscode/vscode-original',
+  Git: 'git/git-original',
+  GitHub: 'github/github-original',
+  Canva: 'canva/canva-original',
+  Python: 'python/python-original'
+};
+
 export default function Skills() {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [ref, isVisible] = useScrollReveal();
@@ -90,7 +108,16 @@ export default function Skills() {
                 <div className="skill-chips">
                   {category.skills.map((skill) => (
                     <span key={skill.name} className="skill-chip">
-                      <span className="skill-chip__abbr">{skill.name.replace(/[^A-Za-z]/g,'').slice(0,2).toUpperCase()}</span>
+                      {SKILL_ICONS[skill.name] ? (
+                        <img
+                          className="skill-chip__icon"
+                          src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${SKILL_ICONS[skill.name]}.svg`}
+                          alt=""
+                          loading="lazy"
+                        />
+                      ) : (
+                        <span className="skill-chip__abbr">{skill.name.replace(/[^A-Za-z]/g,'').slice(0,2).toUpperCase()}</span>
+                      )}
                       {skill.name}
                       <span className="skill-chip__pct">{skill.barScale}%</span>
                     </span>
