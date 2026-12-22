@@ -80,7 +80,7 @@
 
 .stats-grid { grid-template-columns: repeat(3, 1fr) !important; }
 .stat-card { text-align: center; padding: 30px 18px !important; border-radius: 20px !important; }
-.stat-card__icon { margin: 0 auto 14px; width: 54px; height: 54px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #f0a35e; border: 1px solid var(--border-subtle); background: rgba(240,163,94,.1); }
-.stat-card__value { display: block; font-size: clamp(2.2rem, 6vw, 3.2rem); font-weight: 800; color: #f0a35e; line-height: 1.1; }
+.stat-card__icon { margin: 0 auto 14px; width: 54px; height: 54px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #2563eb; border: 1px solid var(--border-subtle); background: rgba(37,99,235,.1); }
+.stat-card__value { display: block; font-size: clamp(2.2rem, 6vw, 3.2rem); font-weight: 800; line-height: 1.1; background: linear-gradient(90deg,#6366f1,#06b6d4); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .stat-card__label { text-transform: uppercase; letter-spacing: .08em; font-size: 0.82rem !important; margin-top: 8px; }
 @media (max-width: 760px) { .stats-grid { grid-template-columns: repeat(2, 1fr) !important; } }

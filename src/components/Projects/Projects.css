@@ -405,6 +405,6 @@
 .dot--red { background: #f87171; } .dot--yellow { background: #facc15; } .dot--green { background: #4ade80; }
 .project-card__browserbar-name { font-family: monospace; font-size: 0.82rem; color: var(--text-secondary); margin-left: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .project-card__browserbar-cat { margin-left: auto; flex-shrink: 0; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(99,102,241,.55); color: #a5b4fc; background: rgba(99,102,241,.14); }
-.project-card__featured { display: inline-block; vertical-align: middle; margin-left: 8px; font-size: 0.66rem; font-weight: 800; letter-spacing: .06em; padding: 4px 10px; border-radius: 999px; color: #fff; background: linear-gradient(90deg,#f59e0b,#f97316); }
+.project-card__featured { display: inline-block; vertical-align: middle; margin-left: 8px; font-size: 0.66rem; font-weight: 800; letter-spacing: .06em; padding: 4px 10px; border-radius: 999px; color: #fff; background: linear-gradient(90deg,#6366f1,#06b6d4); }
 .projects__filter-btn { border-radius: 999px !important; }
 .projects__search-input { border-radius: 999px !important; }
