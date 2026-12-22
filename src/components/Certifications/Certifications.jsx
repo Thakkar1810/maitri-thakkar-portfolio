@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Award, Clock, Eye, X } from 'lucide-react';
+import { Award, Brain, Clock, Cpu, Database, Eye, Trophy, X } from 'lucide-react';
 import { completedCertifications, upcomingCertifications } from '../../data/certifications';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import './Certifications.css';
@@ -30,24 +30,17 @@ export default function Certifications() {
 
         <div className="certs__grid">
           {completedCertifications.map((cert) => (
-            <article key={cert.id} className="glass-card cert-card">
-              <div className="cert-card__preview">
-                <img
-                  src={cert.image}
-                  alt={`${cert.title} certificate preview`}
-                  className="cert-card__img"
-                  loading="lazy"
-                />
-                <span className="cert-card__tag">{cert.badge}</span>
-              </div>
-
+            <article key={cert.id} className="glass-card cert-card cert-card--meet">
+              <span className="cert-card__icon">
+                {cert.badge.includes('AI') ? <Brain size={26} /> : cert.badge.includes('Appreciation') ? <Trophy size={26} /> : cert.badge.includes('Workshop') ? <Cpu size={26} /> : <Database size={26} />}
+              </span>
               <div className="cert-card__body">
-                <p className="cert-card__issuer">{cert.issuer}</p>
+                <span className="cert-card__tag cert-card__tag--meet">{cert.badge}</span>
                 <h3 className="cert-card__title">{cert.title}</h3>
+                <p className="cert-card__issuer">{cert.issuer}</p>
+                <p className="cert-card__date">{cert.date}</p>
                 <p className="cert-card__desc">{cert.description}</p>
-
                 <div className="cert-card__footer">
-                  <span className="cert-card__date">{cert.date}</span>
                   <button
                     type="button"
                     className="btn btn--outline"
@@ -128,13 +121,6 @@ export default function Certifications() {
               </button>
             </div>
 
-            <div className="cert-modal__img-wrap">
-              <img
-                src={selectedCert.image}
-                alt={`${selectedCert.title} full preview`}
-                className="cert-modal__img"
-              />
-            </div>
 
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.94rem', lineHeight: 1.65 }}>
               {selectedCert.description}
