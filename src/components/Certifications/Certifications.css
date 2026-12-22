@@ -213,3 +213,7 @@
     grid-template-columns: 1fr;
   }
 }
+
+.cert-card { border-radius: 22px !important; }
+.cert-card__tag { border-radius: 999px !important; font-weight: 700; }
+.cert-card__title { font-size: 1.18rem; line-height: 1.4; }

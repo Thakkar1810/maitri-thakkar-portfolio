@@ -135,6 +135,13 @@ export default function Projects({ externalProjectId, onClearExternalProject }) 
                 onMouseMove={handleMouseMove}
                 onMouseLeave={handleMouseLeave}
               >
+                <div className="project-card__browserbar" aria-hidden="true">
+                  <span className="dot dot--red" />
+                  <span className="dot dot--yellow" />
+                  <span className="dot dot--green" />
+                  <span className="project-card__browserbar-name">&lt;/&gt; {project.id}</span>
+                  <span className="project-card__browserbar-cat">{project.category} / Full Stack</span>
+                </div>
                 <div className="project-card__media">
                   <img
                     src={project.image}
@@ -153,7 +160,7 @@ export default function Projects({ externalProjectId, onClearExternalProject }) 
                     )}
                   </div>
 
-                  <h3 className="project-card__title">{project.title}</h3>
+                  <h3 className="project-card__title">{project.title} <span className="project-card__featured">FEATURED</span></h3>
 
                   {project.tagline && (
                     <p className="project-card__tagline">“{project.tagline}”</p>

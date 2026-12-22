@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   CheckCircle2,
+  Copy,
   ExternalLink,
   Github,
   Linkedin,
@@ -26,6 +27,7 @@ export default function Contact() {
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState(null);
+  const [copied, setCopied] = useState(false);
   const [ref, isVisible] = useScrollReveal();
 
   const handleChange = (field, value) => {
@@ -123,31 +125,58 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="contact__quick-btns">
-                <a href={personalInfo.social.mailto} className="btn btn--primary">
-                  <Mail size={16} />
-                  Email Me
-                </a>
+              <div className="contact-channels">
+                <div className="contact-channel">
+                  <p className="contact-channel__eyebrow">Primary Channel</p>
+                  <h4>Email Me</h4>
+                  <p>Direct inquiries, internship offers &amp; project proposals</p>
+                  <code>{personalInfo.social.email}</code>
+                  <div className="contact-channel__actions">
+                    <a
+                      href={`https://mail.google.com/mail/?view=cm&fs=1&to=${personalInfo.social.email}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn--primary contact-channel__btn"
+                    >
+                      <ExternalLink size={16} /> Open Gmail
+                    </a>
+                    <button
+                      type="button"
+                      className="btn btn--secondary contact-channel__copy"
+                      onClick={async () => {
+                        try {
+                          await navigator.clipboard.writeText(personalInfo.social.email);
+                          setCopied(true);
+                          setTimeout(() => setCopied(false), 2000);
+                        } catch { setCopied(false); }
+                      }}
+                    >
+                      <Copy size={15} /> {copied ? 'Copied ✓' : 'Copy'}
+                    </button>
+                  </div>
+                </div>
 
-                <a
-                  href={personalInfo.social.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn--secondary"
-                >
-                  <Linkedin size={16} />
-                  LinkedIn
-                </a>
+                <div className="contact-channel">
+                  <span className="contact-channel__icon"><Linkedin size={22} /></span>
+                  <p className="contact-channel__eyebrow">Professional Network</p>
+                  <h4>LinkedIn</h4>
+                  <p>Connect, review background &amp; message directly</p>
+                  <code>linkedin.com/in/maitri-thakkar-26a66a370</code>
+                  <a href={personalInfo.social.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn--primary contact-channel__btn">
+                    Connect on LinkedIn
+                  </a>
+                </div>
 
-                <a
-                  href={personalInfo.social.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn--outline"
-                >
-                  <Github size={16} />
-                  GitHub
-                </a>
+                <div className="contact-channel">
+                  <span className="contact-channel__icon"><Github size={22} /></span>
+                  <p className="contact-channel__eyebrow">Code &amp; Contributions</p>
+                  <h4>GitHub</h4>
+                  <p>Explore repositories, projects &amp; code commits</p>
+                  <code>github.com/Thakkar1810</code>
+                  <a href={personalInfo.social.github} target="_blank" rel="noopener noreferrer" className="btn btn--primary contact-channel__btn">
+                    Explore GitHub
+                  </a>
+                </div>
               </div>
             </article>
 

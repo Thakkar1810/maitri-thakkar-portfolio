@@ -23,12 +23,9 @@ export default function Certifications() {
         <div className="section-header">
           <span className="section-eyebrow">Certifications &amp; Achievements</span>
           <h2 className="section-title">
-            Verified Learning &amp; <span className="gradient-text">Technical Milestones</span>
+            <span className="gradient-text">Certifications</span>
           </h2>
-          <p className="section-subtitle">
-            Completed technical bootcamps, AI engineering workshops, and national hackathon
-            recognition — plus dedicated slots for upcoming certifications.
-          </p>
+          <p className="section-subtitle">Validated skills &amp; achievements</p>
         </div>
 
         <div className="certs__grid">

@@ -399,3 +399,12 @@
     padding: 22px;
   }
 }
+
+.project-card__browserbar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: rgba(2,6,23,.55); border-bottom: 1px solid var(--border-subtle); }
+.project-card__browserbar .dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+.dot--red { background: #f87171; } .dot--yellow { background: #facc15; } .dot--green { background: #4ade80; }
+.project-card__browserbar-name { font-family: monospace; font-size: 0.82rem; color: var(--text-secondary); margin-left: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.project-card__browserbar-cat { margin-left: auto; flex-shrink: 0; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(99,102,241,.55); color: #a5b4fc; background: rgba(99,102,241,.14); }
+.project-card__featured { display: inline-block; vertical-align: middle; margin-left: 8px; font-size: 0.66rem; font-weight: 800; letter-spacing: .06em; padding: 4px 10px; border-radius: 999px; color: #fff; background: linear-gradient(90deg,#f59e0b,#f97316); }
+.projects__filter-btn { border-radius: 999px !important; }
+.projects__search-input { border-radius: 999px !important; }
