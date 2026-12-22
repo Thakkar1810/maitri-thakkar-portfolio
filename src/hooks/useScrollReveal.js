@@ -21,13 +21,25 @@ export function useScrollReveal(options = {}) {
         }
       },
       {
-        threshold: options.threshold ?? 0.12,
+        threshold: options.threshold ?? 0,
         rootMargin: options.rootMargin ?? '0px 0px -40px 0px'
       }
     );
 
     observer.observe(element);
-    return () => observer.disconnect();
+    // Safety: never leave a tall section (e.g. Projects on phone) invisible.
+    // If any part of the section has entered the screen, show it.
+    const fallback = setInterval(() => {
+      const rect = element.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        setIsVisible(true);
+        clearInterval(fallback);
+      }
+    }, 400);
+    return () => {
+      observer.disconnect();
+      clearInterval(fallback);
+    };
   }, [options.threshold, options.rootMargin]);
 
   return [ref, isVisible];
