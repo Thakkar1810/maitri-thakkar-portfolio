@@ -140,7 +140,7 @@ export default function Projects({ externalProjectId, onClearExternalProject }) 
                   <span className="dot dot--yellow" />
                   <span className="dot dot--green" />
                   <span className="project-card__browserbar-name">&lt;/&gt; {project.id}</span>
-                  <span className="project-card__browserbar-cat">{project.category} / Full Stack</span>
+                  <span className="project-card__browserbar-cat">{project.category}</span>
                 </div>
                 <div className="project-card__media">
                   <img
